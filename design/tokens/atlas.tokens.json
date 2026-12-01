@@ -1,0 +1,47 @@
+{
+  "$description": "Atlas tokens. Extends Northstar's tokens (northstar.tokens.json) in modes geist-dark (default) and geist-light only. Atlas has no accent: accent/accent-ink/accent-soft resolve to the Geist primary (text). Only reader.* and highlight.* are new.",
+  "$extends": "../../../northstar/design/tokens/northstar.tokens.json",
+  "app": {
+    "modes": ["geist-dark", "geist-light"],
+    "accent": { "$value": "{color.text}", "$description": "No accent. Primary ink fills mastery meters, the Good grade and the icon." }
+  },
+  "reader": {
+    "font": {
+      "literata":   { "$value": "\"Literata\", Georgia, serif", "default": true, "sizeScale": 1.0,  "lineHeightDelta": 0 },
+      "source":     { "$value": "\"Source Serif 4\", Georgia, serif", "sizeScale": 1.0, "lineHeightDelta": 0 },
+      "newsreader": { "$value": "\"Newsreader\", Georgia, serif", "sizeScale": 1.06, "lineHeightDelta": 0.05 },
+      "geist":      { "$value": "\"Geist\", system-ui, sans-serif", "sizeScale": 1.0, "lineHeightDelta": -0.05 }
+    },
+    "size": {
+      "$description": "Body size steps (sp/px) with line heights [compact, normal, relaxed]. Default step 4.",
+      "steps": [
+        { "size": 15, "lh": [21, 24, 26] },
+        { "size": 16, "lh": [22, 26, 28] },
+        { "size": 17, "lh": [24, 27, 30] },
+        { "size": 18, "lh": [25, 29, 32], "default": true },
+        { "size": 19, "lh": [26, 29, 32] },
+        { "size": 20, "lh": [27, 31, 34] },
+        { "size": 22, "lh": [30, 33, 36] },
+        { "size": 24, "lh": [32, 36, 40] }
+      ]
+    },
+    "ratio": { "title": 1.55, "h2": 1.3, "h3": 1.12, "inlineCode": 0.86, "codeBlock": 0.82, "paragraphSpacingEm": 0.9 },
+    "measure": { "maxCh": 68, "phoneSideMarginDp": 24, "macMinSideMarginPx": 32 },
+    "theme": {
+      "dark":  { "bg": "#121212", "text": "#D9D6CF", "text-2": "#9C978D", "line": "#2A2A2A", "code-bg": "#1C1C1C", "selection": "#38383A", "progress": "#D9D6CF99" },
+      "light": { "bg": "#FBFBF9", "text": "#1C1C1C", "text-2": "#66625B", "line": "#E6E4DF", "code-bg": "#F0EFEA", "selection": "#D9D9D4", "progress": "#1C1C1C99" },
+      "sepia": { "bg": "#F4ECD8", "text": "#3B2F22", "text-2": "#75664F", "line": "#E2D6BB", "code-bg": "#EBE0C6", "selection": "#E0D2B0", "progress": "#3B2F2299" }
+    }
+  },
+  "highlight": {
+    "$description": "Option B: one colour; state is drawn with marks (dotted underline = note, card glyph = card).",
+    "fill":   { "dark": "#4A3F14", "light": "#FFEB99", "sepia": "#EDD27C" },
+    "active": { "dark": "#6B5A1A", "light": "#FFDD55", "sepia": "#E3C055" },
+    "radius": 3,
+    "noteUnderline": { "style": "dotted", "thickness": 1.5, "offset": 3, "color": "{reader.theme.*.text-2}" },
+    "glyph": { "size": 14, "hitArea": 40 },
+    "activeFadeMs": 1200,
+    "sweepMs": 220
+  },
+  "selectionMenu": { "height": 44, "gapAbove": 8, "edgeClamp": 12, "flipBelowIfSpaceLessThan": 64, "surface": "{color.overlay}", "radius": "{radius.full}", "shadow": "{shadow.elev-3}" }
+}

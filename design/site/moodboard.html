@@ -1,0 +1,412 @@
+<title>Atlas Moodboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/* Layout: one reading column of four decision blocks; each block is a row of choice cards, each card shows the option on Geist dark AND light. */
+@property --acc { syntax: "<color>"; inherits: true; initial-value: #3FD0BC; }
+@property --acc-d { syntax: "<color>"; inherits: true; initial-value: #3FD0BC; }
+@property --acc-l { syntax: "<color>"; inherits: true; initial-value: #0B7A6D; }
+
+:root {
+  /* Northstar · Geist dark (page default is dark, like the apps) */
+  --canvas:#0a0a0a; --surface:#111111; --raised:#1a1a1a; --overlay:#1f1f1f;
+  --line-subtle:#1a1a1a; --line:#2e2e2e; --line-strong:#6b6b6b;
+  --text:#ededed; --text-2:#a1a1a1; --text-3:#8f8f8f;
+  --focus:#52a8ff; --on-acc:#0a0a0a;
+  --acc: var(--acc-d);
+  --font-sans:"Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:"Geist Mono", ui-monospace, Menlo, monospace;
+  --serif:"Literata", Georgia, serif;
+  --spring-snappy: cubic-bezier(.2,.9,.25,1.08);
+  --ease: cubic-bezier(.2,0,0,1);
+  color-scheme: dark;
+  transition: --acc-d 300ms var(--ease), --acc-l 300ms var(--ease);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --canvas:#fafafa; --surface:#ffffff; --raised:#ffffff; --overlay:#ffffff;
+    --line-subtle:#f2f2f2; --line:#ebebeb; --line-strong:#8f8f8f;
+    --text:#171717; --text-2:#4d4d4d; --text-3:#737373; --focus:#0068d6; --on-acc:#ffffff;
+    --acc: var(--acc-l); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --canvas:#fafafa; --surface:#ffffff; --raised:#ffffff; --overlay:#ffffff;
+  --line-subtle:#f2f2f2; --line:#ebebeb; --line-strong:#8f8f8f;
+  --text:#171717; --text-2:#4d4d4d; --text-3:#737373; --focus:#0068d6; --on-acc:#ffffff;
+  --acc: var(--acc-l); color-scheme: light;
+}
+
+/* accent candidates: d = fill on Geist dark (black text on it), l = ink/fill on Geist light (white text on it) */
+[data-accent="mono"]   { --acc-d:#EDEDED; --acc-l:#171717; }
+[data-accent="copper"] { --acc-d:#E8925A; --acc-l:#A24E14; }
+[data-accent="teal"]   { --acc-d:#3FD0BC; --acc-l:#0B7A6D; }
+[data-accent="green"]  { --acc-d:#9BD86E; --acc-l:#3E7B1F; }
+[data-accent="violet"] { --acc-d:#A99BFF; --acc-l:#5B45D6; }
+
+* { box-sizing: border-box; }
+body { background: var(--canvas); color: var(--text); font: 15px/22px var(--font-sans); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 120px; }
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 72px; }
+h1,h2,h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.overline { font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: .9px; text-transform: uppercase; color: var(--text-3); }
+.mono { font-family: var(--font-mono); font-size: 13px; }
+
+header.top { display: grid; gap: 16px; max-width: 760px; }
+.brandline { display: flex; align-items: center; gap: 12px; }
+.brandline svg { width: 40px; height: 40px; }
+.wordmark { font-weight: 600; font-size: 28px; letter-spacing: -0.03em; }
+header.top h1 { font-size: 34px; line-height: 40px; letter-spacing: -0.7px; font-weight: 600; }
+header.top p { color: var(--text-2); max-width: 64ch; }
+
+section { display: grid; gap: 20px; }
+.sec-head { display: grid; gap: 6px; max-width: 760px; }
+.sec-head h2 { font-size: 22px; line-height: 28px; letter-spacing: -0.3px; font-weight: 600; }
+.sec-head p { color: var(--text-2); }
+.why { color: var(--text-3); font-size: 13px; line-height: 18px; }
+
+.choices { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.choice { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 14px; cursor: pointer;
+  transition: border-color 150ms var(--ease), transform 90ms var(--ease), box-shadow 220ms var(--ease); text-align: left; color: inherit; font: inherit; }
+.choice:hover { border-color: var(--line-strong); }
+.choice:active { transform: scale(.985); }
+.choice:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.choice[aria-pressed="true"] { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc); }
+.choice .head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.choice .name { font-weight: 600; font-size: 15px; }
+.choice .desc { color: var(--text-2); font-size: 13px; line-height: 18px; }
+.tick { width: 22px; height: 22px; border-radius: 999px; border: 1.5px solid var(--line-strong); display: grid; place-items: center; flex: none;
+  transition: background 150ms var(--ease), border-color 150ms var(--ease), transform 350ms var(--spring-snappy); }
+.tick svg { width: 14px; height: 14px; stroke: var(--on-acc); stroke-width: 2.5; fill: none; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset 220ms var(--ease) 60ms; }
+.choice[aria-pressed="true"] .tick { background: var(--acc); border-color: var(--acc); transform: scale(1.08); }
+.choice[aria-pressed="true"] .tick svg { stroke-dashoffset: 0; }
+
+/* explicit dark / light mini panels inside a card */
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.panel { border-radius: 10px; padding: 12px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.panel.d { background:#0a0a0a; color:#ededed; border:1px solid #2e2e2e; --p-acc: var(--acc-d); --p-on:#0a0a0a; --p-2:#a1a1a1; --p-line:#2e2e2e; --p-surf:#1a1a1a; }
+.panel.l { background:#fafafa; color:#171717; border:1px solid #ebebeb; --p-acc: var(--acc-l); --p-on:#ffffff; --p-2:#4d4d4d; --p-line:#ebebeb; --p-surf:#ffffff; }
+.panel .lbl { font-size: 10px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; color: var(--p-2); }
+
+/* mini UI bits */
+.topicrow { display: grid; gap: 6px; }
+.topicrow .t { font-size: 13px; font-weight: 500; display: flex; justify-content: space-between; gap: 6px; }
+.topicrow .t span:last-child { color: var(--p-2); font-variant-numeric: tabular-nums; font-weight: 400; }
+.chart { height: 8px; border-radius: 999px; overflow: hidden; position: relative;
+  background: repeating-linear-gradient(90deg, var(--p-line) 0 1px, transparent 1px 5px); box-shadow: inset 0 0 0 1px var(--p-line); }
+.chart i { position: absolute; inset: 0 auto 0 0; width: var(--m, 62%); background: var(--p-acc); border-radius: 999px; transition: width 420ms var(--spring-snappy); }
+.grades { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.grades b { font-size: 11px; font-weight: 500; text-align: center; padding: 7px 0; border-radius: 8px; background: var(--p-surf); border: 1px solid var(--p-line); }
+.grades b.good { background: var(--p-acc); color: var(--p-on); border-color: transparent; font-weight: 600; }
+.iconrow { display: flex; align-items: center; gap: 10px; }
+.iconrow svg { width: 44px; height: 44px; flex: none; }
+.iconrow .wm { font-weight: 600; letter-spacing: -0.03em; font-size: 18px; }
+.inkline { font-size: 12px; color: var(--p-acc); font-weight: 500; }
+
+/* marks */
+.marks { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.markstage { display: grid; grid-template-columns: 1fr 1fr; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.markstage > div { display: flex; align-items: flex-end; justify-content: center; gap: 14px; padding: 18px 8px 14px; flex-wrap: wrap; }
+.markstage .sd { background: #0a0a0a; --p-acc: var(--acc-d); }
+.markstage .sl { background: #f2f2f2; --p-acc: var(--acc-l); }
+.markstage svg { display: block; }
+.sib { display: grid; gap: 4px; justify-items: center; font-size: 10px; color: #8f8f8f; }
+.sl .sib { color: #737373; }
+
+/* reader */
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; position: relative; }
+.seg button { position: relative; z-index: 1; border: 0; background: none; color: var(--text-2); font: 500 13px/18px var(--font-sans); padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: color 150ms var(--ease); }
+.seg button[aria-pressed="true"] { color: var(--text); }
+.seg button:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.seg .pill { position: absolute; z-index: 0; top: 3px; bottom: 3px; border-radius: 999px; background: var(--overlay); box-shadow: 0 0 0 1px var(--line); transition: left 350ms var(--spring-snappy), width 350ms var(--spring-snappy); }
+.readers { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.page { border-radius: 18px; padding: 28px 22px 32px; display: grid; gap: 0; min-width: 0; transition: font-family 0s; }
+.page.rd { background:#121212; color:#D9D6CF; --r-2:#9C978D; --r-line:#2a2a2a; --hl:#4A3F14; --hl-a1:#5A4A12; --hl-a2:#1F4A2C; --hl-a3:#1B3A5C; --hl-a4:#5A2440; --r-acc: var(--acc-d); border: 1px solid #262626; }
+.page.rl { background:#FBFBF9; color:#1C1C1C; --r-2:#66625B; --r-line:#E6E4DF; --hl:#FFEB99; --hl-a1:#FFF0A8; --hl-a2:#D4F2CF; --hl-a3:#D5E8FF; --hl-a4:#FFD9E6; --r-acc: var(--acc-l); border: 1px solid #ebebeb; }
+.page.rs { background:#F4ECD8; color:#3B2F22; --r-2:#7A6A55; --r-line:#E2D6BB; --hl:#EDD27C; --hl-a1:#F0D98A; --hl-a2:#CFE3B5; --hl-a3:#C9DCEB; --hl-a4:#F1C9CF; --r-acc: var(--acc-l); }
+.page .tag { font: 600 10px/14px var(--font-sans); letter-spacing: .8px; text-transform: uppercase; color: var(--r-2); margin-bottom: 14px; }
+.page .meta { font: 400 13px/18px var(--font-sans); color: var(--r-2); margin-bottom: 6px; }
+.page h3 { font-family: var(--serif); font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; margin-bottom: 8px; }
+.page .by { font: 400 13px/18px var(--font-sans); color: var(--r-2); margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--r-line); }
+.page p { font-family: var(--serif); font-size: 18px; line-height: 1.62; margin-bottom: 1em; hyphens: auto; }
+.page blockquote { margin: .4em 0 1.1em; padding-left: 16px; border-left: 2px solid var(--r-line); font-family: var(--serif); font-style: italic; font-size: 18px; line-height: 1.55; color: var(--r-2); }
+.page mark { background: var(--hl); color: inherit; border-radius: 3px; padding: 1px 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.page .prog { height: 2px; background: var(--r-line); border-radius: 2px; margin-top: 8px; position: relative; overflow: hidden; }
+.page .prog i { position: absolute; inset: 0 auto 0 0; width: 38%; background: var(--r-acc); }
+.page .progl { font: 400 12px/16px var(--font-sans); color: var(--r-2); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.fontname { font: 400 13px/18px var(--font-sans); color: var(--text-2); }
+
+/* highlights */
+.hlset { display: grid; gap: 12px; }
+.hlpages { display: grid; gap: 8px; grid-template-columns: repeat(3, 1fr); }
+.hlpages .page { padding: 14px 12px; border-radius: 10px; }
+.hlpages .page p { font-size: 14.5px; line-height: 1.55; margin: 0; }
+.swatches { display: flex; gap: 6px; align-items: center; }
+.swatches i { width: 18px; height: 18px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(127,127,127,.35); }
+mark.a1 { background: var(--hl-a1) !important; } mark.a2 { background: var(--hl-a2) !important; } mark.a3 { background: var(--hl-a3) !important; } mark.a4 { background: var(--hl-a4) !important; }
+mark.noted { text-decoration: underline dotted; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.glyph { display: inline-block; vertical-align: 1px; width: 14px; height: 14px; margin-left: 2px; }
+.glyph.card { color: var(--r-acc); }
+
+/* picks bar */
+.picks { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 5;
+  background: var(--overlay); border: 1px solid var(--line); border-radius: 999px; padding: 6px 6px 6px 18px; display: flex; gap: 14px; align-items: center;
+  box-shadow: 0 16px 48px rgba(0,0,0,.45); max-width: calc(100% - 32px); }
+.picks .sum { font-size: 13px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.picks .sum b { color: var(--text); font-weight: 500; }
+.btn { border: 0; border-radius: 999px; padding: 9px 16px; font: 600 13px/18px var(--font-sans); background: var(--acc); color: var(--on-acc); cursor: pointer; flex: none; transition: transform 90ms var(--ease), filter 150ms; }
+.btn:active { transform: scale(.96); }
+.btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+@media (max-width: 520px) {
+  .hlpages { grid-template-columns: 1fr; }
+  .duo { grid-template-columns: 1fr; }
+  header.top h1 { font-size: 28px; line-height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0ms !important; } }
+</style>
+
+<div class="wrap" id="root">
+  <header class="top">
+    <div class="brandline"><svg viewBox="0 0 100 100" data-mark="icon"></svg><span class="wordmark">atlas</span></div>
+    <span class="overline">Stage 1 · Moodboard gate</span>
+    <h1>Pick Atlas's mark, default reading font and highlights</h1>
+    <p>Everything here sits on Northstar's Geist palette, which is monochrome with blue reserved for focus. Two decisions are already made from your comments: no accent colour, and all four reading fonts ship in the app. Two choices remain: the icon mark and the highlight system. You can also set the default font, or leave it as Literata. Tap a card to choose it; your picks collect in the bar at the bottom.</p>
+  </header>
+
+  <!-- 1 ACCENT -->
+  <section id="accent">
+    <div class="sec-head">
+      <span class="overline">1 of 4</span>
+      <h2>Accent colour</h2>
+      <p><b>Decided: Geist with no accent colour.</b> Atlas stays monochrome, like Geist's primary. The three places a colour would have marked now use the primary ink: white on dark, near-black on light. Those places are the icon, charted territory (how much of a topic you've mastered) and the Good grade. Blue stays reserved for keyboard focus. Colour in Atlas comes only from highlights and from status (offline, errors).</p>
+      <p class="why">Reasoning: Without an accent, the reading surface and its highlights carry the only colour, so the passage you marked always stands out most. What tells Atlas apart from Northstar is the icon mark, since Northstar keeps its gold.</p>
+    </div>
+    <div class="choices" data-group="accent" style="grid-template-columns: minmax(0, 560px);">
+      <button class="choice" data-value="mono" data-accent="mono" aria-pressed="true">
+        <div class="head"><span class="name">Geist monochrome</span><span class="tick"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span></div>
+        <div class="desc">The primary ink does the accent's job: a filled mastery bar, a solid Good button and the icon's filled region.</div>
+        <div class="duo"></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- 2 MARK -->
+  <section id="mark">
+    <div class="sec-head">
+      <span class="overline">2 of 4</span>
+      <h2>Icon mark</h2>
+      <p>Each mark is shown beside Northstar's two icons, gold and Geist (star in a ring), at 64, 40 and 20 px, in Geist monochrome.</p>
+      <p class="why">Reasoning: Northstar's icon is one shape on black. Atlas keeps that rule with one idea in one ink: full-strength for the part you know and dimmed for the rest. No globe, compass rose or folded map. With no accent, the mark's shape alone has to tell the two icons apart.</p>
+    </div>
+    <div class="marks choices" data-group="mark">
+      <button class="choice" data-value="quadrant" aria-pressed="false">
+        <div class="head"><span class="name">A · Charted quadrant</span><span class="tick"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span></div>
+        <div class="desc">A ring split by a meridian and a parallel, with one quarter filled in: the part you've charted. It echoes Northstar's ring and can fill up as a live widget.</div>
+        <div class="markstage" data-m="quadrant"></div>
+      </button>
+      <button class="choice" data-value="contour" aria-pressed="false">
+        <div class="head"><span class="name">B · Contour summit</span><span class="tick"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span></div>
+        <div class="desc">Three nested contour lines with the summit filled. It reads as terrain and as "you're at the top of this". The most organic of the three.</div>
+        <div class="markstage" data-m="contour"></div>
+      </button>
+      <button class="choice" data-value="peak" aria-pressed="false">
+        <div class="head"><span class="name">C · Survey A</span><span class="tick"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span></div>
+        <div class="desc">A peak that is also the letter A, crossed by a contour line. It works as a monogram, but is the most literal.</div>
+        <div class="markstage" data-m="peak"></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- 3 READER FONT -->
+  <section id="font">
+    <div class="sec-head">
+      <span class="overline">3 of 4</span>
+      <h2>Reading fonts</h2>
+      <p><b>Decided: all four fonts ship in the app.</b> You switch between them while reading, from the Reader's Aa menu. The only choice here is which one a new source opens in. Literata is the default unless you pick another. Each sample shows the Reader's three themes, which are independent of the app theme.</p>
+      <p class="why">Reasoning: All four fonts are free (OFL) and have true italics. They add about 1.1 MB to the app as variable fonts. Literata was drawn for e-reading on phones. Source Serif is the most neutral. Newsreader is the most editorial and closest to print. Geist matches the rest of the app. Atlas remembers your last font for all sources; there are no per-source font settings, which keeps things simple.</p>
+    </div>
+    <div class="controls">
+      <div class="seg" data-group="font" role="group" aria-label="Reading font">
+        <span class="pill"></span>
+        <button data-value="literata" aria-pressed="false">Literata</button>
+        <button data-value="source" aria-pressed="false">Source Serif 4</button>
+        <button data-value="newsreader" aria-pressed="false">Newsreader</button>
+        <button data-value="geist" aria-pressed="false">Geist (sans)</button>
+      </div>
+      <span class="fontname" id="fontnote"></span>
+    </div>
+    <div class="readers" id="readers"></div>
+  </section>
+
+  <!-- 4 HIGHLIGHTS -->
+  <section id="hl">
+    <div class="sec-head">
+      <span class="overline">4 of 4</span>
+      <h2>Highlight system</h2>
+      <p>A highlight is the thread that connects a source to its notes and cards. This choice decides what a highlight's look tells you at a glance: a colour you picked, or what the highlight has become.</p>
+      <p class="why">Reasoning: Option B means one less decision in the selection menu (Highlight stays a single tap, with no colour row). The marks also answer "did I already make a card from this?" while you read. Option A suits you if you already sort ideas by colour in other apps.</p>
+    </div>
+    <div class="choices" data-group="hl" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr));">
+      <button class="choice" data-value="four" aria-pressed="false">
+        <div class="head"><span class="name">A · Four colours</span><span class="tick"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span></div>
+        <div class="desc">Yellow, green, blue and pink, chosen in the selection menu. The colours carry whatever meaning you give them.</div>
+        <div class="hlset" data-h="four"></div>
+      </button>
+      <button class="choice" data-value="state" aria-pressed="false">
+        <div class="head"><span class="name">B · One colour, marked by what it became</span><span class="tick"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span></div>
+        <div class="desc">Every highlight is the same soft yellow. A highlight with a note gets a dotted underline. One that became a card gets a small card glyph in the primary ink.</div>
+        <div class="hlset" data-h="state"></div>
+      </button>
+    </div>
+  </section>
+</div>
+
+<div class="picks" role="status">
+  <span class="sum" id="sum">Choose one option in each of the four sections</span>
+  <button class="btn" id="copy" type="button">Copy picks</button>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const store = { get(k) { try { return localStorage.getItem('atlas-mb-' + k); } catch { return null; } },
+                  set(k, v) { try { localStorage.setItem('atlas-mb-' + k, v); } catch {} } };
+  const state = { accent: 'mono', mark: store.get('mark') || '', font: store.get('font') || 'literata', hl: store.get('hl') || '' };
+  const picked = { accent: true, mark: !!store.get('mark'), font: true, hl: !!store.get('hl') };
+
+  /* ---------- marks (viewBox 100) ---------- */
+  const tile = (inner, light) => `<rect x="0.5" y="0.5" width="99" height="99" rx="23" fill="${light ? '#ffffff' : '#000000'}" stroke="${light ? '#e2e2e2' : '#2A2A2F'}"/>${inner}`;
+  const ink = light => light ? '#171717' : '#EDEDED';
+  const MARKS = {
+    quadrant: (l, small) => {
+      const sw = small ? 7 : 5;
+      return `<path d="M50 50 L50 22 A28 28 0 0 1 78 50 Z" fill="var(--p-acc)"/>
+        <circle cx="50" cy="50" r="28" fill="none" stroke="${ink(l)}" stroke-width="${sw}"/>
+        ${small ? '' : `<ellipse cx="50" cy="50" rx="12" ry="28" fill="none" stroke="${ink(l)}" stroke-width="3" opacity=".55"/>`}
+        <line x1="22" y1="50" x2="78" y2="50" stroke="${ink(l)}" stroke-width="${small ? 6 : 3}" opacity="${small ? 1 : .55}"/>`;
+    },
+    contour: (l, small) => {
+      const sw = small ? 6 : 4;
+      return `${small ? '' : `<path d="M20 56 C18 36 34 22 52 23 C72 24 84 38 81 56 C78 74 62 81 48 80 C31 79 22 72 20 56Z" fill="none" stroke="${ink(l)}" stroke-width="${sw}" opacity=".5"/>`}
+        <path d="M31 55 C30 41 41 33 53 34 C66 35 72 45 70 56 C68 67 58 71 49 70 C38 69 32 64 31 55Z" fill="none" stroke="${ink(l)}" stroke-width="${sw}" ${small ? '' : 'opacity=".8"'}/>
+        <path d="M42 54 C42 47 47 44 53 44.5 C59 45 61 50 60 55 C59 60 55 62 51 61.5 C46 61 42 59 42 54Z" fill="var(--p-acc)"/>`;
+    },
+    peak: (l, small) => {
+      const sw = small ? 9 : 7;
+      return `<path d="M24 78 L50 22 L76 78" fill="none" stroke="${ink(l)}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M30 60 C40 55 46 64 56 59 S66 56 71 60" fill="none" stroke="var(--p-acc)" stroke-width="${sw}" stroke-linecap="round"/>`;
+    }
+  };
+  const nsGold = `<rect x="0.5" y="0.5" width="99" height="99" rx="23" fill="#000" stroke="#2A2A2F"/><g transform="translate(19.5 15) scale(2.55)"><path fill="#F2C14E" d="M12 1.44Q12.96 11.04 20.16 12Q12.96 12.96 12 20.16Q11.04 12.96 3.84 12Q11.04 11.04 12 1.44Z"/></g>`;
+  const nsGeist = l => `${tile('', l)}<circle cx="50" cy="50" r="28" fill="none" stroke="${ink(l)}" stroke-width="4" opacity=".55"/><g transform="translate(30.8 30.8) scale(1.6)"><path fill="${ink(l)}" d="M12 1.44Q12.96 11.04 20.16 12Q12.96 12.96 12 20.16Q11.04 12.96 3.84 12Q11.04 11.04 12 1.44Z"/></g>`;
+  const svg = (inner, size) => `<svg viewBox="0 0 100 100" width="${size}" height="${size}">${inner}</svg>`;
+  const markSvg = (m, l, size) => svg(tile(MARKS[m](l, size <= 24), l), size);
+
+  $$('.markstage').forEach(st => {
+    const m = st.dataset.m;
+    st.innerHTML = [false, true].map(l => `<div class="${l ? 'sl' : 'sd'}">
+      <span class="sib">${svg(l ? nsGeist(true) : nsGold, 40)}northstar</span>
+      <span class="sib">${markSvg(m, l, 64)}atlas</span>
+      <span class="sib">${markSvg(m, l, 40)}40</span>
+      <span class="sib">${markSvg(m, l, 20)}20</span></div>`).join('');
+  });
+
+  /* ---------- accent cards ---------- */
+  $$('[data-group="accent"] .duo').forEach((duo, i) => {
+    duo.innerHTML = ['d', 'l'].map(t => `<div class="panel ${t}">
+      <span class="lbl">${t === 'd' ? 'Geist dark' : 'Geist light'}</span>
+      <div class="iconrow"><span data-mini="${t}"></span><span class="wm">atlas</span></div>
+      <div class="topicrow"><div class="t"><span>Cognitive science</span><span>62%</span></div><div class="chart" style="--m:62%"><i></i></div></div>
+      <div class="grades"><b>Again</b><b>Hard</b><b class="good">Good</b><b>Easy</b></div>
+      <span class="inkline">View source →</span></div>`).join('');
+  });
+
+  function renderMiniIcons() {
+    const m = state.mark || 'quadrant';
+    $$('[data-mini]').forEach(s => s.innerHTML = markSvg(m, s.dataset.mini === 'l', 44));
+    const top = $('[data-mark="icon"]');
+    top.innerHTML = tile(MARKS[m](false, false), false);
+    top.style.setProperty('--p-acc', 'var(--acc-d)');
+  }
+
+  /* ---------- reader ---------- */
+  const FONTS = {
+    literata: ['"Literata", Georgia, serif', 'Literata · drawn for e-reading (Google Play Books)'],
+    source: ['"Source Serif 4", Georgia, serif', 'Source Serif 4 · neutral, sturdy, wide family'],
+    newsreader: ['"Newsreader", Georgia, serif', 'Newsreader · editorial, closest to print'],
+    geist: ['"Geist", system-ui, sans-serif', 'Geist · the app’s own face, for readers who prefer sans']
+  };
+  const article = (cls, name) => `<article class="page ${cls}">
+    <div class="tag">${name}</div>
+    <div class="meta">fieldnotes.example · 9 min read</div>
+    <h3>Why forgetting is part of learning</h3>
+    <div class="by">R. Okafor · March 2026</div>
+    <p>Most of what you read this week will be gone by next month. That isn't a failure of attention. Memory is built to keep what it is asked for again and let the rest fade.</p>
+    <p><mark>Each time you retrieve something just before you would have lost it, the next forgetting happens more slowly.</mark> The gap between reviews can grow from a day to a week, then to months.</p>
+    <blockquote>The effort of remembering is the part that does the work.</blockquote>
+    <p>So the goal of a reading habit is not to keep everything. It is to choose the few ideas worth keeping, and to meet them again on purpose.</p>
+    <div class="prog"><i></i></div><div class="progl">38% · 6 min left</div>
+  </article>`;
+  $('#readers').innerHTML = article('rd', 'Reader · Dark') + article('rl', 'Reader · Light') + article('rs', 'Reader · Sepia');
+
+  /* ---------- highlights ---------- */
+  const cardGlyph = `<svg class="glyph card" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="10" height="9" rx="2"/><path d="M5 2.5h7.5A1.5 1.5 0 0 1 14 4v7"/></svg>`;
+  const noteGlyph = `<svg class="glyph" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--r-2)"><path d="M3 3h10v7l-3 3H3z"/><path d="M10 13v-3h3"/></svg>`;
+  const hlText = {
+    four: () => `<p><mark class="a1">Memory keeps what is asked for again</mark> and lets the rest fade. <mark class="a3">The gap between reviews can grow</mark> from a day to months. <mark class="a2">The effort of remembering does the work.</mark> <mark class="a4">Choose the few ideas worth keeping.</mark></p>`,
+    state: () => `<p><mark>Memory keeps what is asked for again</mark> and lets the rest fade. <mark class="noted">The gap between reviews can grow</mark>${noteGlyph} from a day to months. <mark>The effort of remembering does the work.</mark>${cardGlyph} Choose the few ideas worth keeping.</p>`
+  };
+  $$('.hlset').forEach(h => {
+    const k = h.dataset.h;
+    const sw = k === 'four'
+      ? `<div class="swatches"><span class="overline" style="margin-right:6px">Menu row</span><i style="background:#FFF0A8"></i><i style="background:#D4F2CF"></i><i style="background:#D5E8FF"></i><i style="background:#FFD9E6"></i></div>`
+      : `<div class="swatches" style="gap:12px;flex-wrap:wrap"><span class="overline">Legend</span><span style="font-size:12px;color:var(--text-2)">plain = highlight</span><span style="font-size:12px;color:var(--text-2)">dotted = has a note</span><span style="font-size:12px;color:var(--text-2)">card glyph = became a card</span></div>`;
+    h.innerHTML = sw + `<div class="hlpages">${['rd', 'rl', 'rs'].map(c => `<div class="page ${c}">${hlText[k]()}</div>`).join('')}</div>`;
+  });
+
+  /* ---------- selection ---------- */
+  function setRootAccent() { document.documentElement.setAttribute('data-accent', state.accent); }
+  function setFont() {
+    $$('#readers .page, .hlpages .page').forEach(p => p.style.setProperty('--serif', FONTS[state.font][0]));
+    $('#fontnote').textContent = FONTS[state.font][1];
+    movePill();
+  }
+  function movePill() {
+    const seg = $('.seg'), on = $('.seg button[aria-pressed="true"]');
+    if (!on) return;
+    const pill = $('.pill', seg);
+    pill.style.left = on.offsetLeft + 'px'; pill.style.width = on.offsetWidth + 'px';
+  }
+  const LABEL = { accent: { mono: 'No accent' },
+                  mark: { quadrant: 'A · Charted quadrant', contour: 'B · Contour summit', peak: 'C · Survey A' },
+                  font: { literata: 'Default Literata', source: 'Default Source Serif 4', newsreader: 'Default Newsreader', geist: 'Default Geist' },
+                  hl: { four: 'A · Four colours', state: 'B · One colour + marks' } };
+  function sync() {
+    for (const g of ['accent', 'mark', 'hl'])
+      $$(`[data-group="${g}"] .choice`).forEach(c => c.setAttribute('aria-pressed', String(picked[g] && c.dataset.value === state[g])));
+    $$('[data-group="font"] button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === state.font)));
+    const parts = ['accent', 'mark', 'font', 'hl'].map(g => picked[g] ? `<b>${LABEL[g][state[g]]}</b>` : null).filter(Boolean);
+    $('#sum').innerHTML = parts.length ? parts.join(' · ') : 'Choose one option in each of the four sections';
+    setRootAccent(); renderMiniIcons(); setFont();
+  }
+  document.addEventListener('click', e => {
+    const c = e.target.closest('[data-group] .choice, [data-group="font"] button');
+    if (!c) return;
+    const g = c.closest('[data-group]').dataset.group;
+    state[g] = c.dataset.value; picked[g] = true; store.set(g, state[g]); sync();
+  });
+  $('#copy').addEventListener('click', () => {
+    const txt = 'Atlas picks: ' + ['accent', 'mark', 'font', 'hl'].map(g => `${g}=${picked[g] ? LABEL[g][state[g]] : '?'}`).join(', ');
+    const done = () => { $('#copy').textContent = 'Copied'; setTimeout(() => $('#copy').textContent = 'Copy picks', 1400); };
+    navigator.clipboard?.writeText(txt).then(done, () => { $('#sum').textContent = txt; });
+  });
+  window.addEventListener('resize', movePill);
+  document.fonts?.ready.then(movePill);
+  sync();
+})();
+</script>

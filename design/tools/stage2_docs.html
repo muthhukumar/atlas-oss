@@ -1,0 +1,232 @@
+<section class="doc" id="ia">
+  <h2 class="big">Information architecture</h2>
+  <p>Atlas has three objects (sources, notes and cards), and they all live inside flat topics. <b>Highlights</b> connect them: a note or card made from a highlight keeps the exact passage. A source without a topic waits in the Inbox. When a source moves to another topic, its notes and cards move with it.</p>
+  <div class="split">
+    <pre class="code">Topic ─┬─ Source ── Highlight ─┬─ Note  (quotes the passage)
+       │                       └─ Card  (back = the passage)
+       ├─ Note   (topic note, no passage)
+       └─ Card   (manual card, no passage)
+
+Inbox = sources with no topic</pre>
+    <div>
+      <h3>Android: a rounded hovering bottom bar</h3>
+      <p>There are four tabs, all visible at once: <b>Today · Topics · Inbox · Review</b>. Each tab is one step of the loop. A separate round <b>+</b> sits beside the bar and opens Save a link; long-press it for New note and New card. The bar floats 12 dp in from the screen edges, slides away on scroll-down, and is hidden in the Reader, review sessions, editors and sheets. The selected tab's pill slides with the snappy spring and gives <span class="hap">⟡ SegmentTick</span>.</p>
+      <p><b>Today's icon is the Survey A mark</b>, Atlas's version of Northstar's star-for-Today. Search is a top-bar action. Settings is the avatar on Today. <b>Insights</b> is not a tab: it opens from the chart button and streak row in the Review hub, and from Monday's recap line on Today. The bar has no badges except Review's due count, shown as small neutral digits at the icon's corner, so each label stays one word.</p>
+    </div>
+  </div>
+  <div class="phone" data-theme="geist-dark" style="height:auto;width:100%;max-width:420px;padding:8px;border-radius:28px"><div class="scr" style="height:96px;border-radius:22px;position:relative">__ABAR__</div></div>
+  <p class="why"><b>Why Review has its own tab when Today already shows due cards:</b> some days you'll review without opening Today, and the topic-by-topic view and the one review setting need a home. Without its own tab, Today would grow into a dashboard. <b>Why the + only pastes:</b> most capture happens from the system share sheet, so the in-app button only needs the case the share sheet can't cover.</p>
+
+  <h3>Screen inventory</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Area</th><th>Screens (IDs below)</th><th>States drawn</th></tr></thead>
+    <tbody>
+      <tr><td>Account</td><td>U1 Sign in · U2 error · U3–U4 First run</td><td>default, error, loading</td></tr>
+      <tr><td>Today</td><td>T1 Today</td><td>T2 new user · T3 all reviewed · T4 offline + laptop away · T5 Monday recap line</td></tr>
+      <tr><td>Topics</td><td>P1 Topics · P3–P5 Topic (Sources / Notes / Cards) · P7 New topic</td><td>P2 no topics · P6 empty topic</td></tr>
+      <tr><td>Inbox</td><td>I1 Inbox · I2 Topic picker</td><td>swipe in progress · I3 empty</td></tr>
+      <tr><td>Capture</td><td>C1–C5 Share sheet · C6 Paste link</td><td>saving · clean copy · pending · duplicate · failed · C7 not a link</td></tr>
+      <tr><td>Source &amp; Reader</td><td>R1 Reader · R2 selection · R3 Make card · R4 Note · R5 Aa · R6 End + Explain it back · R11 menu · R12 Back to the passage</td><td>R7 extracting · R8 pending → original · R9 failed → original · R10 offline, not on phone · R13 original switched to light</td></tr>
+      <tr><td>Notes &amp; cards</td><td>N1 Note editor · N2 preview · K1 Card editor</td><td>—</td></tr>
+      <tr><td>Review</td><td>V1 Hub · V3 front · V4 answer · V5 done</td><td>V2 nothing due · V6 large backlog</td></tr>
+      <tr><td>AI</td><td>A1 Copy prompt · A2 Paste · A3 Approve · A5 Summary</td><td>A4 couldn't read · partial parse (in A2 notes)</td></tr>
+      <tr><td>Search</td><td>S1 Search</td><td>S2 no matches</td></tr>
+      <tr><td>Settings</td><td>X1 Settings · X2 Laptop server · X3 Trash</td><td>reachable / away</td></tr>
+      <tr><td>Offline library</td><td>O1 Offline library</td><td>O1 saving · O2 all on this phone · O3 Today while the backfill runs</td></tr>
+      <tr><td>Insights</td><td>L1 Insights · L2 retention, forecast, reading · L3 topic map</td><td>L4 early days · L5 streak milestone · L6 after a break</td></tr>
+      <tr><td>Next phase</td><td>Z1 Topic overview · Z2 Cloze · Z3 Highlights · Z4 Widget + reminder</td><td>marked “Next phase”</td></tr>
+    </tbody>
+  </table></div>
+  <p class="why"><b>Later, with no screens yet:</b> YouTube transcript and PDF sources reuse the Reader (the row shows the source type as an icon). Anki import goes in Settings. Reverse and type-in cards are options in the card editor. The Mac browser extension comes with the Mac app.</p>
+
+  <h3>Mac (phase 2, recorded now so Android choices don't box it in)</h3>
+  <div class="split">
+    <pre class="code">┌────────────┬──────────────────────┬──────────────────────────────┐
+│ ▲ Today    │ Sources·Notes·Cards  │                              │
+│ ▭ Inbox  3 │ ──────────────────── │   Reader (68 ch, centred)    │
+│ ▢ Review24 │ ▸ Why forgetting is… │                              │
+│            │   fieldnotes · 38%   │                              │
+│ TOPICS     │ ▸ The borrow checker │                  ⌘I Inspector│
+│  Cog.sci 12│                      │          (highlights, notes) │
+│  Rust     8│                      │                              │
+└────────────┴──────────────────────┴──────────────────────────────┘</pre>
+    <div class="tw"><table>
+      <thead><tr><th>Area</th><th>Keys</th></tr></thead>
+      <tbody>
+        <tr><td>Palette</td><td><code>⌘K</code> every command, topic, source, note and card</td></tr>
+        <tr><td>Capture</td><td><code>⌘N</code> paste link · <code>⌘⇧N</code> note · <code>⌘⌥N</code> card</td></tr>
+        <tr><td>Go to</td><td><code>⌘1–5</code> Today / Inbox / Review / Topics / Insights · <code>⌘F</code> search</td></tr>
+        <tr><td>Reader</td><td><code>H</code> highlight · <code>N</code> note · <code>C</code> card · <code>⌘+</code>/<code>⌘−</code> size · <code>⌘⇧D</code> done</td></tr>
+        <tr><td>Review</td><td><code>Space</code> show · <code>1–4</code> grade · <code>S</code> source · <code>⌘Z</code> undo · <code>E</code> edit</td></tr>
+        <tr><td>Lists</td><td><code>↑↓</code> move · <code>↵</code> open · <code>M</code> move to topic · <code>⌫</code> delete (undo)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+
+  <h3>Assumed stack versions (checked 14 Nov 2026, re-check when the build starts)</h3>
+  <div class="tw"><table>
+    <tbody>
+      <tr><td>Kotlin</td><td>2.4.20 (2.5 is in beta)</td></tr>
+      <tr><td>Jetpack Compose</td><td>1.12.x via the October 2026 BOM · Material 3 1.4.0 (used for primitives only; components come from Northstar)</td></tr>
+      <tr><td>Firebase Android BoM</td><td>35.1.0: Auth + Firestore with offline persistence. BoM 35 needs minSdk ≥ 24; Atlas uses <b>minSdk 29</b> like Northstar</td></tr>
+      <tr><td>Android</td><td>targetSdk 36</td></tr>
+      <tr><td>FSRS</td><td>FSRS-6 with default parameters (never shown to the user); the port is picked at build time</td></tr>
+      <tr><td>Mac</td><td>Tauri 2.x (latest 2.1x) · Svelte 5.5x · Firebase JS SDK latest</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="doc" id="flows">
+  <h2 class="big">Key flows</h2>
+
+  <h3>1 · Save → read → highlight → card → review → back to the passage</h3>
+  <pre class="mermaid">
+%%{init: {'theme':'dark','themeVariables':{'primaryColor':'#1a1a1a','primaryTextColor':'#ededed','primaryBorderColor':'#3a3a3a','lineColor':'#6b6b6b','fontFamily':'Geist, system-ui','fontSize':'14px'}}}%%
+flowchart LR
+  A[Share or paste a link] --> B[Saved on this phone<br/>under 600 ms]
+  B --> D{Already saved?}
+  D -- yes --> D1[Already saved in topic · Open<br/>no new copy · C4]
+  D -- no --> C{Laptop reachable?}
+  C -- yes --> E{Extraction}
+  E -- ok --> F[Clean copy, offline · C2]
+  E -- error --> G[Couldn't get a clean copy<br/>original + Try again · C5 / R9]
+  C -- no --> H[Pending · C3<br/>original meanwhile · R8]
+  H -- laptop back --> E
+  F --> R[Reader · R1]
+  R --> S[Select → Card · R2]
+  S --> K[Make card, back = passage · R3]
+  K --> V[Review tomorrow · V3]
+  V --> W[Show answer · V4]
+  W --> X[View source → passage pulses · R12]
+  X --> W
+  </pre>
+  <ol class="steps">
+    <li><span><b>Save before anything else.</b> The share sheet writes the link to the local cache and shows "Saved" with <span class="hap">⟡ ContextClick</span>. The topic is optional: Inbox is preselected, plus three recent topics as chips. The sheet closes itself 4 s after things settle. <a class="sid-link" href="#s-c1">C1</a></span></li>
+    <li><span><b>Three outcomes, updated in place.</b> A clean copy fills in the title, author, site, cover and reading time. <b>Pending</b> (laptop away) says Atlas will fetch it later and offers the original; it retries when the app opens, when the network changes, and every 15 min. <b>Failed</b> (the laptop answered with an error) keeps the link and offers Try again; it's retried automatically after 1, 3 and 7 days. Every clean copy is stored on the phone the moment it exists, opened or not. <a class="sid-link" href="#s-c2">C2</a> <a class="sid-link" href="#s-c3">C3</a> <a class="sid-link" href="#s-c5">C5</a></span></li>
+    <li><span><b>Duplicates are caught by normalised URL</b> (no <code>utm_*</code>, fragment, <code>www.</code>, trailing slash or AMP). The sheet says where the source lives and how far you've read. <a class="sid-link" href="#s-c4">C4</a></span></li>
+    <li><span><b>Read.</b> Opening a source sets it to Reading and resumes where you left off. Pending and failed sources open the original in the web view, with ad blocking on and highlighting off. It follows the app theme, and a sun/moon button switches the page between dark and light, remembered per site. When the clean copy lands, a snackbar offers "Switch". <a class="sid-link" href="#s-r1">R1</a> <a class="sid-link" href="#s-r8">R8</a></span></li>
+    <li><span><b>Highlight → Card.</b> Select a passage and tap Card. The back is prefilled with the passage, and the front is empty and focused. Save gives <span class="hap">⟡ Confirm</span> and the card glyph pops in after the passage. <a class="sid-link" href="#s-r2">R2</a> <a class="sid-link" href="#s-r3">R3</a></span></li>
+    <li><span><b>Review.</b> The card is due tomorrow. Its back shows the passage and <b>View source</b>, which lands on the passage with a pulse and <span class="hap">⟡ GestureEnd</span>. Back returns you to the same card with its answer still showing. <a class="sid-link" href="#s-v4">V4</a> <a class="sid-link" href="#s-r12">R12</a></span></li>
+  </ol>
+
+  <h3>2 · AI-suggested cards: copy → paste → approve, with no API</h3>
+  <pre class="mermaid">
+%%{init: {'theme':'dark','themeVariables':{'primaryColor':'#1a1a1a','primaryTextColor':'#ededed','primaryBorderColor':'#3a3a3a','lineColor':'#6b6b6b','fontFamily':'Geist, system-ui','fontSize':'14px'}}}%%
+flowchart LR
+  A[Source ⋯ → Suggest cards<br/>or end of article] --> B[1 · Copy prompt<br/>5 / 8 / 12 cards · A1]
+  B --> C[Any AI chat<br/>outside Atlas]
+  C --> D[2 · Paste reply<br/>button reads the clipboard · A2]
+  D --> E{Parse ===CARD=== blocks}
+  E -- none --> F[Couldn't read cards<br/>copy again / paste again · A4]
+  F --> D
+  E -- some or all --> G[3 · One by one<br/>Keep · Edit · Discard · A3]
+  G --> H[Kept 5 · Discarded 3<br/>added to topic]
+  G -. leave .-> I[Remaining kept on source<br/>“3 suggestions waiting”]
+  </pre>
+  <div class="split">
+    <div>
+      <p><b>Prompt template.</b> Atlas fills it from the clean copy and trims anything over 12,000 words, with a note saying so. The output format is strict and easy to parse.</p>
+      <pre class="code">You are helping me turn an article into spaced-repetition flashcards.
+
+Rules:
+- Write {N} cards. Each card tests one idea that matters for
+  understanding the article. No trivia, dates or names unless
+  they are the point.
+- Front: a question I can answer from memory in one or two sentences.
+- Back: the answer, at most 40 words, in plain language.
+- For each card, quote the single sentence from the article it is
+  based on, copied exactly.
+- Output ONLY the cards, in exactly this format, with nothing before
+  or after:
+
+===CARD===
+Q: &lt;question&gt;
+A: &lt;answer&gt;
+SOURCE: "&lt;exact sentence from the article&gt;"
+===END===
+
+ARTICLE
+Title: {title}
+Site: {site}
+---
+{clean text}</pre>
+    </div>
+    <div>
+      <p><b>Parser rules</b></p>
+      <ul>
+        <li>It takes every <code>===CARD=== … ===END===</code> block and ignores text outside them, because chats often add a sentence before or after.</li>
+        <li><code>Q:</code> and <code>A:</code> are required and may span lines. <code>SOURCE:</code> is optional.</li>
+        <li>It strips Markdown bold, list bullets and code fences around the blocks.</li>
+        <li>Incomplete blocks are skipped and counted: “Read 6 cards · skipped 2 that were incomplete.”</li>
+        <li>Zero blocks gives the calm error in A4 with two fixes.</li>
+      </ul>
+      <p class="why"><b>Why the prompt asks for a SOURCE sentence:</b> Atlas fuzzy-matches it in the clean text. When it's found, keeping the card also creates a highlight there, so AI cards link back to the passage like every other card (principle 3). <b>Why Paste is a button:</b> reading the clipboard without being asked would feel like Atlas watching it, and Android would show a warning anyway. <b>Why one card at a time:</b> the rule is that nothing is added without approval, and one at a time makes that approval real rather than a bulk "Accept all".</p>
+      <p><b>AI summary</b> uses the same two steps with a <code>===SUMMARY===</code> format (3–5 sentences plus key points). The result is stored on the source and shown at its top, labelled "from your AI chat". It isn't stored as a note, so your notes stay your own words. <a class="sid-link" href="#s-a5">A5</a></p>
+    </div>
+  </div>
+
+  <h3>3 · Explain it back</h3>
+  <ol class="steps">
+    <li><span>Past 90% of an article, the end block offers <b>Mark as done</b>. Done is never set automatically: skimming to the end isn't finishing. <a class="sid-link" href="#s-r6">R6</a></span></li>
+    <li><span>Done (<span class="hap">⟡ Confirm</span>) turns the block into one field: "In a few sentences, what was this about?", with Save as note and Skip.</span></li>
+    <li><span>Saving creates "In my own words", pinned first among the source's notes. Skip is final for that source; you can still start it from the ⋯ menu. <a class="sid-link" href="#s-p4">P4</a></span></li>
+  </ol>
+
+  <h3>4 · Review session rules</h3>
+  <ul>
+    <li><b>Queue:</b> due cards first, most overdue first, then new cards up to the daily limit, mixed in one new card per 4 reviews. Atlas offers one queue across all topics, or a single topic from the hub or the topic header.</li>
+    <li><b>Grades:</b> Again / Hard / Good / Easy, each showing its next interval. Good is the filled button. Every grade gives the same light <span class="hap">⟡ Confirm</span>, because forgetting isn't failing.</li>
+    <li><b>Backlog:</b> over 100 due, the main action is "Review 50" and no new cards are added. Nothing turns red. <a class="sid-link" href="#s-v6">V6</a></li>
+    <li><b>Offline:</b> review works fully offline. Grades sync later.</li>
+  </ul>
+
+  <h3>5 · Offline library: every link, stored on the phone</h3>
+  <p>Every saved source gets its clean copy fetched <b>when it's saved</b>, not when it's opened, and the sources you already have are backfilled. Once stored, reading never needs the network or the laptop. <a class="sid-link" href="#s-o1">O1</a> <a class="sid-link" href="#s-o3">O3</a></p>
+  <ul>
+    <li><b>Two copies.</b> Atlas's own on-device content store (a Room table plus an images folder) is what the Reader opens. The text is also written to Firestore in ≤ 900 KB gzipped chunks, so the Mac or a new phone gets it without the laptop. Images stay per device and re-download from the original URLs.</li>
+    <li><b>Backfill.</b> Every launch checks for sources without a local copy. It works through Continue reading first, then newest first, 10 at a time with the battery not low. The text comes from Firestore if it's there, otherwise from the laptop. Older sources' images wait for Wi-Fi, while new saves download theirs right away.</li>
+    <li><b>Failed sources</b> retry after 1, 3 and 7 days, then wait for Try again. Nothing is ever evicted for space. Below 500 MB free, images pause and text continues.</li>
+    <li><b>The UI is quiet.</b> A stored source shows nothing extra. Only sources not yet stored get a chip (Waiting for laptop, Downloading or Original only), and Today shows one neutral line while a backfill runs.</li>
+    <li><b>Web view theme.</b> It follows the app theme (algorithmic darkening plus <code>prefers-color-scheme</code>), and a per-site sun/moon toggle sits in its top bar <span class="hap">⟡ SegmentTick</span>. At build time this ports Kiln's existing implementation. <a class="sid-link" href="#s-r8">R8</a> <a class="sid-link" href="#s-r13">R13</a></li>
+  </ul>
+  <p class="why"><b>Why not just Firestore's offline cache:</b> it's a size-capped LRU that gets garbage-collected, so it can't promise that a source is readable on a plane. A store Atlas owns can.</p>
+
+  <h3>6 · Learning Insights: progress, not activity</h3>
+  <p>One calm scroll, reached from the Review hub, ordered by the loop's payoff: <b>this week's recap → streak → knowledge growth → retention → next 7 days → reading → topic map</b>. Each section has a fixed window, so there are no filters or date pickers. <a class="sid-link" href="#s-l1">L1</a> <a class="sid-link" href="#s-l2">L2</a> <a class="sid-link" href="#s-l3">L3</a></p>
+  <ul>
+    <li><b>Streak:</b> a day counts if you reviewed <i>or</i> nothing was due. One missed day in any 7 is bridged as a grace day. After a longer gap the display reads "New run", with the longest run kept beside it. Days run 04:00 to 04:00.</li>
+    <li><b>Growth only rises:</b> "learned" (passed a first review) and "matured" (ever reached 21 days) are counted from history. A lapse or a deletion doesn't take ground back.</li>
+    <li><b>Retention isn't a score:</b> it's a 30-day rolling line with no target, and the caption says FSRS aims for about 90%, so higher just means longer intervals were possible.</li>
+    <li><b>Topic map:</b> regions sized by card count, filled from the bottom with contour lines by mastery, with an "Uncharted" dashed outline for empty topics and a plain list underneath for TalkBack.</li>
+    <li><b>Weekly recap:</b> built on the phone from templates. It states at most two facts, never misses or comparisons, and has a kind line for quiet weeks. On Mondays it also appears as one line on Today. <a class="sid-link" href="#s-t5">T5</a></li>
+    <li><b>Celebrations:</b> streak milestones (7, 30, 100, 200, 365 days) show once on Session done. The contour draws up the A with one <span class="hap">⟡ Confirm</span>. Nothing is collected, and there's no XP, badges, levels or sharing. <a class="sid-link" href="#s-l5">L5</a></li>
+  </ul>
+
+  <h3>MVP coverage</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Brief item</th><th>Where</th></tr></thead>
+    <tbody>
+      <tr><td>Share sheet / paste, optional topic</td><td>C1–C2, C6, I2</td></tr>
+      <tr><td>Extraction: title, author, site, cover, text, time, offline</td><td>C2, R1</td></tr>
+      <tr><td>Server unreachable → pending, auto-extract, web view, subtle status</td><td>C3, R8, T4, X2</td></tr>
+      <tr><td>Extraction failed → web view + Retry</td><td>C5, R9, R11</td></tr>
+      <tr><td>Duplicate detection</td><td>C4</td></tr>
+      <tr><td>Inbox</td><td>I1–I3</td></tr>
+      <tr><td>Reader, typography controls, progress + resume</td><td>R1, R5, Stage 1 spec</td></tr>
+      <tr><td>Status Unread → Reading → Done</td><td>P3, R1, R6</td></tr>
+      <tr><td>Highlight menu: Highlight / Note / Card</td><td>R2–R4</td></tr>
+      <tr><td>Markdown notes on source or topic; quotes link back</td><td>N1–N2, P4, R4</td></tr>
+      <tr><td>Cards: manual or from highlight</td><td>K1, R3</td></tr>
+      <tr><td>FSRS, four grades, one queue or per topic</td><td>V1, V3–V4, P3</td></tr>
+      <tr><td>Daily new-card limit (only setting)</td><td>V1, X1</td></tr>
+      <tr><td>View source during review</td><td>V4 → R12</td></tr>
+      <tr><td>Flat topics</td><td>P1–P7</td></tr>
+      <tr><td>Today: due, continue reading, inbox, pending</td><td>T1–T4</td></tr>
+      <tr><td>Search titles, notes, cards</td><td>S1–S2</td></tr>
+      <tr><td>AI cards and summary via copy/paste · Explain it back</td><td>A1–A5, R6</td></tr>
+      <tr><td>Every link fetched and stored offline, including existing ones (added)</td><td>C2, O1–O3, R10</td></tr>
+      <tr><td>Web view dark / light (added)</td><td>R8, R9, R13</td></tr>
+      <tr><td>Learning Insights: streak, retention, growth, forecast, reading, topic map, recap (added)</td><td>L1–L6, T5, V1</td></tr>
+    </tbody>
+  </table></div>
+</section>

@@ -1,0 +1,735 @@
+<title>Atlas Foundations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+/* Layout: a spec document in one column (brand → principles → reader); the Reader section pairs a live phone specimen with its spec tables. */
+:root {
+  /* Northstar · Geist dark, no accent */
+  --canvas:#0a0a0a; --surface:#111111; --raised:#1a1a1a; --overlay:#1f1f1f;
+  --line:#2e2e2e; --line-strong:#6b6b6b;
+  --text:#ededed; --text-2:#a1a1a1; --text-3:#8f8f8f;
+  --focus:#52a8ff; --info:#52a8ff; --on-primary:#0a0a0a;
+  --font-sans:"Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono:"Geist Mono", ui-monospace, Menlo, monospace;
+  --snappy: cubic-bezier(.2,.9,.25,1.08); --gentle: cubic-bezier(.22,1,.36,1); --bouncy: cubic-bezier(.34,1.56,.64,1);
+  --ease: cubic-bezier(.2,0,0,1);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --canvas:#fafafa; --surface:#ffffff; --raised:#ffffff; --overlay:#ffffff; --line:#ebebeb; --line-strong:#8f8f8f;
+  --text:#171717; --text-2:#4d4d4d; --text-3:#737373; --focus:#0068d6; --info:#0068d6; --on-primary:#ffffff; color-scheme: light; } }
+:root[data-theme="light"] {
+  --canvas:#fafafa; --surface:#ffffff; --raised:#ffffff; --overlay:#ffffff; --line:#ebebeb; --line-strong:#8f8f8f;
+  --text:#171717; --text-2:#4d4d4d; --text-3:#737373; --focus:#0068d6; --info:#0068d6; --on-primary:#ffffff; color-scheme: light; }
+
+* { box-sizing: border-box; }
+body { background: var(--canvas); color: var(--text); font: 15px/22px var(--font-sans); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 96px; }
+.wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 88px; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.overline { font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: .9px; text-transform: uppercase; color: var(--text-3); }
+.lede { color: var(--text-2); max-width: 66ch; }
+.why { color: var(--text-3); font-size: 13px; line-height: 19px; max-width: 70ch; }
+.why b { color: var(--text-2); font-weight: 500; }
+code, .mono { font-family: var(--font-mono); font-size: 12.5px; }
+section { display: grid; gap: 28px; }
+.sec-head { display: grid; gap: 8px; }
+.sec-head h2 { font-size: 28px; line-height: 34px; letter-spacing: -0.5px; font-weight: 600; }
+h3 { font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -0.1px; }
+.block { display: grid; gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+.grid2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.grid3 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; line-height: 19px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 11px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; color: var(--text-3); background: var(--surface); }
+tr:last-child td { border-bottom: 0; }
+td { color: var(--text-2); } td:first-child { color: var(--text); font-weight: 500; }
+.num { font-variant-numeric: tabular-nums; }
+.hap { display: inline-flex; align-items: center; gap: 5px; font: 500 11.5px/16px var(--font-mono); color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; white-space: nowrap; }
+.hap::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--info); }
+
+/* hero */
+.hero { display: grid; gap: 22px; }
+.lockup { display: flex; align-items: center; gap: 14px; }
+.lockup svg { width: 46px; height: 50px; color: var(--text); }
+.lockup .wm { font-weight: 600; font-size: 52px; line-height: 1; letter-spacing: -0.03em; }
+.hero h1 { font-size: 34px; line-height: 40px; letter-spacing: -0.7px; font-weight: 600; max-width: 20ch; }
+.decided { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 12.5px; line-height: 18px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-2); background: var(--surface); }
+.chip b { color: var(--text); font-weight: 500; }
+
+/* icon family */
+.family { display: grid; grid-template-columns: 1fr 1fr; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+.family > div { padding: 28px 16px 20px; display: flex; justify-content: center; align-items: flex-end; gap: 22px; flex-wrap: wrap; }
+.family .fd { background: #000; } .family .fl { background: #ececec; }
+.fam-item { display: grid; justify-items: center; gap: 8px; font-size: 11px; color: #8f8f8f; }
+.fl .fam-item { color: #5e5e5e; }
+.homescreen { display: grid; grid-template-columns: repeat(4, 56px); gap: 18px; justify-content: center; padding: 22px; border-radius: 14px; background: linear-gradient(160deg, #1b2a33, #2c2a3a 60%, #3a2a2a); }
+.homescreen .app { display: grid; justify-items: center; gap: 6px; font-size: 10.5px; color: #f2f2f2; }
+.homescreen .app i { width: 52px; height: 52px; border-radius: 999px; background: rgba(255,255,255,.14); display: block; }
+.homescreen svg { width: 52px; height: 52px; border-radius: 999px; }
+
+/* mark anatomy */
+.anatomy { display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center; }
+.anatomy svg { width: 100%; height: auto; color: var(--text); }
+.readings { display: grid; gap: 12px; }
+.readings div { display: grid; gap: 2px; }
+.readings b { font-weight: 600; }
+.readings span { color: var(--text-2); font-size: 14px; }
+@media (max-width: 560px) { .anatomy { grid-template-columns: 1fr; } .anatomy svg { max-width: 160px; } }
+
+/* map-in-ui demos */
+.demo { display: grid; gap: 12px; align-content: start; }
+.demo .stage { background: var(--canvas); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-height: 120px; display: grid; align-content: center; gap: 10px; }
+.meter { display: grid; gap: 7px; }
+.meter .t { display: flex; justify-content: space-between; font-size: 14px; font-weight: 500; gap: 8px; }
+.meter .t span:last-child { color: var(--text-2); font-weight: 400; font-variant-numeric: tabular-nums; font-size: 13px; }
+.charted { height: 6px; border-radius: 999px; position: relative; overflow: hidden;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 1px, transparent 1px 6px); opacity: 1; }
+.charted::after { content: ""; position: absolute; inset: 0; background: var(--canvas); opacity: .45; }
+.charted i { position: absolute; z-index: 1; inset: 0 auto 0 0; width: var(--m); background: var(--text); border-radius: 999px; transition: width 450ms var(--snappy); }
+.loader { width: 120px; height: 24px; justify-self: center; color: var(--text-2); }
+.loader path { stroke-dasharray: 130; stroke-dashoffset: 130; animation: draw 900ms var(--ease) infinite alternate; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.empty { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.empty svg { width: 34px; height: 36px; color: var(--text); opacity: .3; }
+.empty .horizon { width: 140px; height: 1px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 4px, transparent 4px 8px); }
+.empty p { font-size: 14px; color: var(--text-2); max-width: 26ch; }
+.btn { border: 1px solid var(--line); background: var(--raised); color: var(--text); border-radius: 10px; padding: 8px 14px; font: 500 13px/18px var(--font-sans); cursor: pointer; transition: transform 90ms var(--ease), background 150ms; justify-self: start; }
+.btn:active { transform: scale(.96); }
+.btn.primary { background: var(--text); color: var(--on-primary); border-color: transparent; }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* principles */
+.principles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); counter-reset: p; }
+.pr { display: grid; gap: 8px; align-content: start; }
+.pr .n { font: 500 12px/16px var(--font-mono); color: var(--text-3); }
+.pr h3 { font-size: 17px; }
+.pr p { color: var(--text-2); font-size: 14px; line-height: 20px; }
+.pr ul { margin: 4px 0 0; padding-left: 18px; color: var(--text-2); font-size: 13px; line-height: 19px; display: grid; gap: 3px; }
+.pr .budget { font-size: 12.5px; color: var(--text-3); border-top: 1px solid var(--line); padding-top: 8px; margin-top: 4px; }
+
+/* ---------- reader specimen ---------- */
+.reader-layout { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 32px; align-items: start; }
+@media (max-width: 860px) { .reader-layout { grid-template-columns: 1fr; } .phone { justify-self: center; } }
+.phone { width: 100%; max-width: 380px; height: 760px; border-radius: 40px; border: 1px solid var(--line); background: #000; padding: 10px; position: sticky; top: calc(16px + env(safe-area-inset-top, 0px)); }
+.screen { position: relative; height: 100%; border-radius: 31px; overflow: hidden; background: var(--rbg); color: var(--rtext); transition: background 300ms var(--ease), color 300ms var(--ease); }
+.screen[data-rt="dark"]  { --rbg:#121212; --rtext:#D9D6CF; --rtext2:#9C978D; --rline:#2A2A2A; --rsel:#38383A; --hl:#4A3F14; --hla:#6B5A1A; --rprog:#D9D6CF99; --chrome:#121212f2; --sheet:#1a1a1a; --sheetline:#2e2e2e; --menu:#1f1f1f; --menutext:#ededed; --menuline:#2e2e2e; }
+.screen[data-rt="light"] { --rbg:#FBFBF9; --rtext:#1C1C1C; --rtext2:#66625B; --rline:#E6E4DF; --rsel:#D9D9D4; --hl:#FFEB99; --hla:#FFDD55; --rprog:#1C1C1C99; --chrome:#FBFBF9f2; --sheet:#ffffff; --sheetline:#ebebeb; --menu:#ffffff; --menutext:#171717; --menuline:#e2e2e2; }
+.screen[data-rt="sepia"] { --rbg:#F4ECD8; --rtext:#3B2F22; --rtext2:#75664F; --rline:#E2D6BB; --rsel:#E0D2B0; --hl:#EDD27C; --hla:#E3C055; --rprog:#3B2F2299; --chrome:#F4ECD8f2; --sheet:#FBF5E6; --sheetline:#E2D6BB; --menu:#FBF5E6; --menutext:#3B2F22; --menuline:#E2D6BB; }
+.statusbar { position: absolute; z-index: 6; inset: 0 0 auto; height: 30px; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; font: 600 12px/1 var(--font-sans); color: var(--rtext); background: var(--rbg); transition: background 300ms; }
+.prog { position: absolute; z-index: 7; top: 30px; left: 0; right: 0; height: 2px; }
+.prog i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--rprog); }
+.prog b { position: absolute; top: -2px; width: 1.5px; height: 6px; background: var(--rtext2); left: 24%; }
+.topbar { position: absolute; z-index: 5; top: 32px; left: 0; right: 0; height: 52px; display: flex; align-items: center; gap: 4px; padding: 0 8px; background: var(--chrome); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rline);
+  transition: transform 420ms var(--gentle), opacity 220ms var(--ease), background 300ms; }
+.topbar.hidden { transform: translateY(-110%); opacity: 0; }
+.ib { width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: none; color: var(--rtext); border-radius: 999px; cursor: pointer; font: 600 15px/1 var(--font-sans); flex: none; transition: background 150ms, transform 90ms; }
+.ib:active { transform: scale(.92); background: var(--rline); }
+.ib svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.topbar .ttl { flex: 1; min-width: 0; font: 500 14px/18px var(--font-sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transition: opacity 220ms; }
+.topbar .ttl.on { opacity: 1; }
+.topbar .pct { font: 400 12px/16px var(--font-sans); color: var(--rtext2); font-variant-numeric: tabular-nums; padding-right: 2px; white-space: nowrap; }
+.scroller { position: absolute; inset: 30px 0 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.scroller::-webkit-scrollbar { display: none; }
+.article { padding: 78px 24px 140px; font-family: var(--rfont); font-size: var(--rsize); line-height: var(--rlh); }
+.article .site { font: 400 13px/18px var(--font-sans); color: var(--rtext2); margin-bottom: 10px; }
+.article h1 { font-family: var(--rfont); font-weight: 600; font-size: calc(var(--rsize) * 1.55); line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 10px; }
+.article .by { font: 400 13px/18px var(--font-sans); color: var(--rtext2); padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--rline); }
+.article p { margin: 0 0 0.9em; hyphens: auto; -webkit-hyphens: auto; }
+.article h2 { font-family: var(--rfont); font-weight: 600; font-size: calc(var(--rsize) * 1.3); line-height: 1.25; margin: 1.4em 0 .5em; }
+.article blockquote { margin: .3em 0 1.1em; padding-left: 16px; border-left: 2px solid var(--rline); font-style: italic; color: var(--rtext2); }
+.article code { font-family: var(--font-mono); font-size: .86em; background: var(--rline); border-radius: 5px; padding: 1px 4px; }
+.article .rule { display: block; margin: 1.4em auto; width: 28px; height: 8px; color: var(--rtext2); }
+.s { cursor: text; border-radius: 3px; transition: background 150ms; -webkit-tap-highlight-color: transparent; }
+.s.sel { background: var(--rsel); }
+.s.hl { background-image: linear-gradient(var(--hl), var(--hl)); background-repeat: no-repeat; background-size: 100% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; cursor: pointer; }
+.s.hl.sweep { animation: sweep 220ms var(--ease) both; }
+@keyframes sweep { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+.s.hl.active { background-image: linear-gradient(var(--hla), var(--hla)); }
+.s.hl.fade { transition: background-image 0s; animation: activefade 1200ms var(--ease) both; }
+@keyframes activefade { 0%, 25% { background-image: linear-gradient(var(--hla), var(--hla)); } 100% { background-image: linear-gradient(var(--hl), var(--hl)); } }
+.s.noted { text-decoration: underline dotted; text-decoration-color: var(--rtext2); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.g { display: inline-block; width: 14px; height: 14px; vertical-align: -1px; margin-left: 3px; cursor: pointer; animation: pop 520ms var(--bouncy) both; }
+.g svg { width: 14px; height: 14px; display: block; fill: none; stroke-width: 1.6; }
+.g.gcard svg { stroke: var(--rtext); } .g.gnote svg { stroke: var(--rtext2); }
+@keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.endblock { margin-top: 1.6em; border: 1px solid var(--rline); border-radius: 14px; padding: 16px; font-family: var(--font-sans); font-size: 14px; line-height: 20px; display: grid; gap: 12px; }
+.endblock .row { display: flex; gap: 8px; }
+.rbtn { border: 1px solid var(--rline); background: transparent; color: var(--rtext); border-radius: 10px; padding: 9px 14px; font: 500 14px/18px var(--font-sans); cursor: pointer; transition: transform 90ms; }
+.rbtn:active { transform: scale(.96); }
+.rbtn.primary { background: var(--rtext); color: var(--rbg); border-color: transparent; }
+.endblock textarea { width: 100%; min-height: 84px; resize: none; border-radius: 10px; border: 1px solid var(--rline); background: transparent; color: var(--rtext); font: 400 15px/22px var(--font-sans); padding: 10px 12px; }
+.resumechip { position: absolute; z-index: 4; left: 50%; top: 96px; transform: translateX(-50%); background: var(--menu); color: var(--menutext); border: 1px solid var(--menuline); border-radius: 999px; padding: 6px 12px; font: 500 12.5px/16px var(--font-sans); white-space: nowrap; box-shadow: 0 8px 24px #0000004d; transition: opacity 220ms, transform 300ms var(--snappy); }
+.resumechip.gone { opacity: 0; transform: translate(-50%, -8px); pointer-events: none; }
+.resumechip u { text-underline-offset: 2px; cursor: pointer; }
+
+/* selection menu */
+.selmenu { position: absolute; z-index: 8; display: flex; gap: 2px; padding: 4px; background: var(--menu); border: 1px solid var(--menuline); border-radius: 999px; box-shadow: 0 16px 40px #00000066; font-family: var(--font-sans);
+  transform-origin: var(--ox, 50%) 100%; animation: menuin 260ms var(--snappy) both; }
+.selmenu.below { transform-origin: var(--ox, 50%) 0%; }
+.selmenu.out { animation: menuout 100ms var(--ease) both; }
+@keyframes menuin { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes menuout { to { opacity: 0; transform: scale(.98); } }
+.selmenu button { display: flex; align-items: center; gap: 6px; border: 0; background: none; color: var(--menutext); padding: 8px 11px; border-radius: 999px; font: 500 13.5px/18px var(--font-sans); cursor: pointer; white-space: nowrap; transition: background 150ms, transform 90ms; }
+.selmenu button:active { transform: scale(.94); }
+.selmenu button.primary { background: var(--menutext); color: var(--menu); }
+.selmenu svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* sheets inside the phone */
+.scrim { position: absolute; inset: 0; z-index: 9; background: #00000066; opacity: 0; pointer-events: none; transition: opacity 260ms var(--ease); }
+.scrim.on { opacity: 1; pointer-events: auto; }
+.sheet { position: absolute; z-index: 10; left: 0; right: 0; bottom: 0; background: var(--sheet); color: var(--rtext); border-radius: 28px 28px 0 0; border-top: 1px solid var(--sheetline); padding: 10px 18px 22px; transform: translateY(105%); transition: transform 460ms var(--gentle); font-family: var(--font-sans); display: grid; gap: 14px; max-height: 82%; overflow-y: auto; }
+.sheet.on { transform: translateY(0); }
+.sheet.aa { background: var(--sheet); }
+.grab { width: 36px; height: 4px; border-radius: 999px; background: var(--sheetline); justify-self: center; margin-bottom: 4px; }
+.sheet h4 { font-size: 17px; line-height: 24px; font-weight: 600; }
+.quote { border-left: 2px solid var(--rline); padding: 2px 0 2px 12px; font-family: var(--rfont); font-size: 15px; line-height: 22px; color: var(--rtext2); }
+.quote .src { display: block; font: 400 12px/16px var(--font-sans); margin-top: 6px; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 11px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase; color: var(--rtext2); }
+.field textarea { width: 100%; resize: none; border-radius: 10px; border: 1px solid var(--sheetline); background: transparent; color: var(--rtext); font: 400 15px/21px var(--font-sans); padding: 10px 12px; min-height: 64px; }
+.field textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.sheet .actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.srcchip { font-size: 12px; color: var(--rtext2); border: 1px solid var(--sheetline); border-radius: 999px; padding: 4px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.aarow { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; }
+.aarow > span { font-size: 13px; color: var(--rtext2); }
+.fonts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.fonts button, .themes button { border: 1px solid var(--sheetline); background: transparent; color: var(--rtext); border-radius: 10px; padding: 8px 6px; font-size: 14px; cursor: pointer; transition: border-color 150ms, transform 90ms; }
+.fonts button[aria-pressed="true"], .themes button[aria-pressed="true"] { border-color: var(--rtext); box-shadow: inset 0 0 0 1px var(--rtext); }
+.fonts button:active, .themes button:active { transform: scale(.96); }
+.stepper { display: grid; grid-template-columns: 36px 1fr 36px 26px; align-items: center; gap: 6px; }
+.stepper button { width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--sheetline); background: transparent; color: var(--rtext); cursor: pointer; font-family: var(--rfont); }
+.dets { display: flex; justify-content: space-between; align-items: center; height: 36px; position: relative; }
+.dets::before { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 2px; background: var(--sheetline); transform: translateY(-50%); }
+.dets i { position: relative; width: 6px; height: 6px; border-radius: 999px; background: var(--sheetline); transition: transform 300ms var(--snappy), background 150ms; }
+.dets i.on { background: var(--rtext); transform: scale(2); }
+.stepper .v { font: 500 13px/1 var(--font-sans); text-align: right; font-variant-numeric: tabular-nums; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); background: transparent; border: 1px solid var(--sheetline); border-radius: 999px; padding: 3px; position: relative; }
+.seg button { position: relative; z-index: 1; border: 0; background: none; color: var(--rtext2); font: 500 13px/18px var(--font-sans); padding: 7px 0; border-radius: 999px; cursor: pointer; transition: color 150ms; }
+.seg button[aria-pressed="true"] { color: var(--rtext); }
+.seg .pill { position: absolute; top: 3px; bottom: 3px; width: calc((100% - 6px) / 3); left: 3px; border-radius: 999px; background: var(--rline); transition: transform 350ms var(--snappy); }
+.themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.themes button { display: grid; justify-items: center; gap: 4px; padding: 6px 4px; font-size: 11.5px; }
+.themes button i { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; font: 600 13px/1 Georgia, serif; font-style: normal; box-shadow: inset 0 0 0 1px rgba(127,127,127,.4); }
+
+/* haptic / toast bubbles inside phone */
+.toast { position: absolute; z-index: 12; left: 50%; bottom: 22px; transform: translate(-50%, 16px); opacity: 0; background: var(--menu); color: var(--menutext); border: 1px solid var(--menuline); border-radius: 12px; padding: 10px 14px; font: 500 13.5px/18px var(--font-sans); white-space: nowrap; display: flex; gap: 14px; box-shadow: 0 12px 32px #00000059; transition: transform 300ms var(--snappy), opacity 200ms; pointer-events: none; }
+.toast.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+.toast u { cursor: pointer; text-underline-offset: 2px; font-weight: 600; }
+.hapticfx { position: absolute; z-index: 13; right: 12px; top: 92px; display: grid; gap: 6px; justify-items: end; pointer-events: none; }
+.hapticfx .hap { animation: hapin 1600ms var(--ease) both; box-shadow: 0 6px 20px #0006; }
+@keyframes hapin { 0% { opacity: 0; transform: translateX(10px) scale(.9); } 12% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
+
+.spec-side { display: grid; gap: 28px; min-width: 0; }
+.try { display: grid; gap: 8px; }
+.try ol { margin: 0; padding-left: 20px; color: var(--text-2); font-size: 14px; line-height: 21px; display: grid; gap: 4px; }
+.swrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.swc { border-radius: 10px; padding: 12px; display: grid; gap: 6px; font-size: 12px; border: 1px solid var(--line); }
+.swc .big { font: 600 22px/1 Georgia, serif; }
+.swc mark { color: inherit; border-radius: 3px; padding: 0 2px; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; } }
+</style>
+
+<div class="wrap">
+  <!-- HERO -->
+  <header class="hero">
+    <span class="overline">Atlas · Stage 1 · Foundations</span>
+    <div class="lockup">
+      <svg viewBox="20 18 60 64" aria-hidden="true"><path d="M24 78 L50 22 L76 78" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 60 C40 55 46 64 56 59 S66 56 71 60" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+      <span class="wm">atlas</span>
+    </div>
+    <h1>A map of what you know.</h1>
+    <p class="lede">These are the foundations for Atlas: the brand, six design principles, and the Reader, which is the one new part of the Northstar design system. Atlas uses Northstar's Geist palette, tokens, components, motion and haptics unchanged. Stage 2 builds on this page with the IA, flows and every Android screen.</p>
+    <div class="decided">
+      <span class="chip"><b>Geist palette</b> · no accent</span>
+      <span class="chip"><b>Mark</b> · Survey A</span>
+      <span class="chip"><b>Reader</b> · 4 fonts, Literata default</span>
+      <span class="chip"><b>Highlights</b> · one colour + marks</span>
+      <span class="chip"><b>Android nav</b> · rounded hovering bottom bar</span>
+    </div>
+  </header>
+
+  <!-- BRAND -->
+  <section id="brand">
+    <div class="sec-head">
+      <span class="overline">1 · Brand</span>
+      <h2>An atlas you draw yourself</h2>
+      <p class="lede">Atlas keeps one map for each subject you study. Every source you save, passage you mark and card you keep charts a little more of it. Over time you can see the shape of what you know, and where it's still blank.</p>
+    </div>
+
+    <div class="grid3">
+      <div class="card pr"><h3>Topics are regions</h3><p>A topic is one flat region holding its sources, notes and cards. There are no folders, tags or nesting.</p></div>
+      <div class="card pr"><h3>Knowing is charted, not scored</h3><p>Mastery is the share of a topic's cards that have matured, shown as charted territory. There are no points, levels or badges.</p></div>
+      <div class="card pr"><h3>Every line leads back to the ground</h3><p>Every card and note can take you back to the exact passage it came from. A map is useful only if you can find the place it describes.</p></div>
+    </div>
+
+    <div class="block">
+      <h3>The mark: Survey A</h3>
+      <div class="card anatomy">
+        <svg viewBox="20 18 60 64" aria-label="Atlas mark"><path d="M24 78 L50 22 L76 78" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 60 C40 55 46 64 56 59 S66 56 71 60" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg>
+        <div class="readings">
+          <div><b>A peak</b><span>The subject you're climbing.</span></div>
+          <div><b>A contour line</b><span>The crossbar is the height you've reached. Cartographers use contour lines to join points of equal height.</span></div>
+          <div><b>A letter</b><span>A monogram for Atlas. It's two strokes with round caps, at the same stroke weight as the rays of Northstar's star.</span></div>
+        </div>
+      </div>
+      <p class="why"><b>Why monochrome:</b> Atlas has no accent colour, so its shape has to carry its identity. Northstar is the gold star and Atlas is the white A. On the same black squircle with the same hairline, they read as siblings, not twins.</p>
+    </div>
+
+    <div class="block">
+      <h3>Icon family and sizes</h3>
+      <div class="family" id="family"></div>
+      <div class="homescreen" aria-label="Home screen preview" id="home"></div>
+      <p class="why"><b>Android:</b> the adaptive foreground is the mark alone in the 66 dp safe zone, on a <code>#000</code> background. The themed icon is the mark's silhouette. <b>Small sizes:</b> at 16–20 px, the strokes thicken from 7 to 10 and the contour line flattens to an arc so it stays crisp. <b>Widget (next phase):</b> the contour line rises up the A as the day's reviews get done. That's the live counterpart to Northstar's filling ring.</p>
+    </div>
+
+    <div class="block">
+      <h3>Where the map shows up, and nowhere else</h3>
+      <div class="grid2">
+        <div class="card demo">
+          <span class="overline">Topic mastery · charted territory</span>
+          <div class="stage">
+            <div class="meter"><div class="t"><span>Cognitive science</span><span id="m1l">62% charted</span></div><div class="charted"><i id="m1" style="--m:62%"></i></div></div>
+            <div class="meter"><div class="t"><span>Rust</span><span>18% charted</span></div><div class="charted"><i style="--m:18%"></i></div></div>
+          </div>
+          <button class="btn" id="reviewdone" type="button">Simulate "Charted for today"</button>
+          <p class="why">Unfilled ground shows as faint survey ticks, like a map's scale bar. It looks <b>measured but not yet charted</b>, never empty or failed. After a review session, the meters fill to their new values with the snappy spring.</p>
+        </div>
+        <div class="card demo">
+          <span class="overline">Loading · a contour draws in</span>
+          <div class="stage"><svg class="loader" viewBox="0 0 120 24"><path d="M4 14 C24 6 36 20 58 12 S96 6 116 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+          <p class="why">This replaces Northstar's twinkling star. It shows only after <b>400 ms</b>, so fast loads show nothing. It's used for extraction, search and sign-in, never for local actions.</p>
+        </div>
+        <div class="card demo">
+          <span class="overline">Empty state · uncharted</span>
+          <div class="stage"><div class="empty">
+            <svg viewBox="20 18 60 64"><path d="M24 78 L50 22 L76 78" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 60 C40 55 46 64 56 59 S66 56 71 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+            <span class="horizon"></span>
+            <p>Uncharted. Save a link to start this topic.</p>
+          </div></div>
+          <p class="why">A dashed line is how maps mark unsurveyed ground. The mark appears at 30% ink, with one plain sentence and at most one action. There are no illustrations of people.</p>
+        </div>
+        <div class="card demo">
+          <span class="overline">Back to the passage · the signature moment</span>
+          <div class="stage" style="font-family: Literata, Georgia, serif; font-size: 16px; line-height: 25px;">
+            <p>…the gap between reviews can grow. <span id="pulse" style="border-radius:3px; background: #4A3F14; transition: background 1200ms cubic-bezier(.2,0,0,1);">Each time you retrieve something just before you'd lose it, the next forgetting happens more slowly.</span></p>
+          </div>
+          <button class="btn" id="pulsebtn" type="button">Play the landing pulse</button>
+          <p class="why">From a card or note, Atlas scrolls the passage into view and its highlight flares once, easing back over <b>1.2 s</b>, with a <span class="hap">GestureEnd</span> haptic. This is the brand's promise made physical: every line leads back to the ground.</p>
+        </div>
+      </div>
+      <p class="why"><b>Avoid:</b> compass roses, globes, parchment, folded-map textures, grid backgrounds, pins, and "explorer" or "expedition" copy. The map idea appears only where it explains something about what you know.</p>
+    </div>
+
+    <div class="block">
+      <h3>Name, tagline and voice</h3>
+      <p class="why"><b>Tagline:</b> <i>A map of what you know.</i> · <b>Onboarding:</b> <i>Chart what you read.</i> · <b>Store:</b> <i>Read it. Keep it.</i> · <b>Wordmark:</b> <code>atlas</code> in Geist SemiBold, lowercase, −3% tracking; the mark sits left at cap height with a 0.4× cap-height gap. Atlas uses Northstar's voice, plus one rule: <b>name the passage, not the system</b>.</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Situation</th><th>Write</th><th>Don't write</th></tr></thead>
+        <tbody>
+          <tr><td>Server unreachable on save</td><td>Saved. Atlas will fetch a clean copy when your laptop is reachable. You can read the original now.</td><td>Extraction server offline (ECONNREFUSED)</td></tr>
+          <tr><td>Extraction failed</td><td>Couldn't get a clean copy of this page. Read the original, or try again.</td><td>Parsing error. Please retry later.</td></tr>
+          <tr><td>Duplicate</td><td>Already saved in Cognitive science · Open</td><td>Duplicate URL detected!</td></tr>
+          <tr><td>Nothing due</td><td>Nothing due. Charted for today.</td><td>🎉 All caught up!</td></tr>
+          <tr><td>Streak broken</td><td>Streak paused</td><td>You lost your 12-day streak</td></tr>
+          <tr><td>Leech card</td><td>This card keeps slipping. Rewrite it?</td><td>Leech detected (8 lapses)</td></tr>
+          <tr><td>AI paste didn't parse</td><td>Couldn't read cards from that reply. Check that the reply still has its CARD lines, or copy the prompt again.</td><td>Invalid format</td></tr>
+          <tr><td>Finished reading</td><td>Done. Explain it back in a few sentences?</td><td>Congratulations on finishing!</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section id="principles">
+    <div class="sec-head">
+      <span class="overline">2 · Design principles</span>
+      <h2>Six principles, in priority order</h2>
+      <p class="lede">When two conflict, the higher one wins. Principles 1–4 are Atlas's own. Principles 5 and 6 carry over Northstar's rules, so the two apps behave as one family.</p>
+    </div>
+    <div class="principles">
+      <div class="card pr"><span class="n">01</span><h3>Every feature serves the loop</h3><p>Capture → Read → Understand → Remember. A feature belongs only if it strengthens one of those steps or connects two of them.</p>
+        <ul><li>Ask "which step does this serve?" before adding any control.</li><li>No tags, nesting, graphs, tasks, feeds or levels.</li><li>Never add a setting to settle a design argument.</li></ul>
+        <p class="budget">Budget: ≤ 4 tabs · ≤ 3 toolbar actions · ≤ 4 selection-menu actions · 1 review setting</p></div>
+      <div class="card pr"><span class="n">02</span><h3>Save first, sort later</h3><p>A link you meant to keep is never lost. Server down, bad network or a broken page are Atlas's problem to handle, not yours.</p>
+        <ul><li>The link is saved to the local cache instantly; extraction runs in the background.</li><li>The topic is optional, and the Inbox catches the rest.</li><li>Pending or failed sources open in the web view right away.</li></ul>
+        <p class="budget">Budget: share sheet → "Saved" ≤ 600 ms, offline included · server status ≤ 1 line, never red</p></div>
+      <div class="card pr"><span class="n">03</span><h3>The passage is the anchor</h3><p>Highlights connect everything. Every note and card from reading keeps the exact words it came from, one tap away.</p>
+        <ul><li>Highlights are anchored by quote plus context, so they survive re-extraction.</li><li>"View source" lands on the passage and pulses it, never on the top of the article.</li><li>The text marks what each highlight became.</li></ul>
+        <p class="budget">Budget: card → passage in 1 tap · 0 cards from reading without their passage</p></div>
+      <div class="card pr"><span class="n">04</span><h3>Reading is a quiet room</h3><p>While you read, Atlas gets out of the way. The only colour on the page is the colour of what you chose to mark.</p>
+        <ul><li>The chrome hides as you scroll, and the bottom bar never appears in the Reader.</li><li>No badges, counts or prompts until the end of the article.</li><li>Atlas never marks a source Done automatically.</li></ul>
+        <p class="budget">Budget: measure 60–72 ch · 0 interruptions mid-article</p></div>
+      <div class="card pr"><span class="n">05</span><h3>Remember with less</h3><p>Spaced repetition should feel light. Atlas schedules, you answer honestly, and it never makes you feel behind.</p>
+        <ul><li>FSRS with four grades, and one queue across all topics.</li><li>"Streak paused" and "Charted for today."</li><li>AI-suggested cards are added only after you approve them.</li></ul>
+        <p class="budget">Budget: 1 setting (daily new cards) · 0 red counts</p></div>
+      <div class="card pr"><span class="n">06</span><h3>One family, two native homes</h3><p>Atlas inherits Northstar's contract: calm over busy, fast and precise, undo instead of confirm, shared tokens, and platform-native behaviour.</p>
+        <ul><li>Android: the hovering bottom bar, sheets, predictive back and haptics.</li><li>Mac: sidebar, panes, Cmd+K and keyboard-driven review.</li><li>No hover-only features on Android; no swipe-only actions on Mac.</li></ul>
+        <p class="budget">Budget: Undo snackbar 6 s · Trash 30 days · every action has a Mac shortcut</p></div>
+    </div>
+  </section>
+
+  <!-- READER -->
+  <section id="reader">
+    <div class="sec-head">
+      <span class="overline">3 · Reader</span>
+      <h2>The quiet room</h2>
+      <p class="lede">This is the one new part of the design system: long-form typography, three reading themes, and a highlight system that shows what each passage became. The phone on the left is a live specimen. Tap any sentence to select it, then use the menu. The blue dots show where a haptic fires.</p>
+    </div>
+
+    <div class="reader-layout">
+      <div class="phone" aria-label="Reader specimen">
+        <div class="screen" id="screen" data-rt="dark" style="--rfont: Literata, Georgia, serif; --rsize: 18px; --rlh: 29px;">
+          <div class="statusbar"><span>9:41</span><span>▮▮▮ ●</span></div>
+          <div class="prog"><i id="progfill"></i><b title="Resumed from here"></b></div>
+          <div class="topbar" id="topbar">
+            <button class="ib" type="button" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <span class="ttl" id="ttl">Why forgetting is part of learning</span>
+            <span class="pct" id="pct">0% · 9 min left</span>
+            <button class="ib" id="aabtn" type="button" aria-label="Reading settings">Aa</button>
+            <button class="ib" type="button" aria-label="More"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+          </div>
+          <div class="resumechip" id="resume">Resumed · <u id="fromtop">Start from top</u></div>
+          <div class="scroller" id="scroller">
+            <article class="article" id="article">
+              <div class="site">fieldnotes.example · 9 min read</div>
+              <h1 id="h1">Why forgetting is part of learning</h1>
+              <div class="by">R. Okafor · 12 March 2026</div>
+              <p><span class="s">Most of what you read this week will be gone by next month.</span> <span class="s">That isn't a failure of attention.</span> <span class="s">Memory is built to keep what it's asked for again and to let the rest fade.</span></p>
+              <p><span class="s">In the 1880s, Hermann Ebbinghaus measured this on himself, learning lists of nonsense syllables and testing how many survived each day.</span> <span class="s">The curve he drew falls steeply in the first hours, then levels off.</span></p>
+              <p><span class="s hl noted" data-id="h-note">Each time you retrieve something just before you'd lose it, the next forgetting happens more slowly.</span><span class="g gnote" title="Open note"><svg viewBox="0 0 16 16"><path d="M3 3h10v7l-3 3H3z"/><path d="M10 13v-3h3"/></svg></span> <span class="s">The gap between reviews can grow from a day to a week, then to months.</span></p>
+              <blockquote><span class="s">The effort of remembering is the part that does the work.</span></blockquote>
+              <h2>Choosing what to keep</h2>
+              <p><span class="s">So the goal of a reading habit is not to keep everything.</span> <span class="s hl" data-id="h-card">It is to choose the few ideas worth keeping, and to meet them again on purpose.</span><span class="g gcard" title="Open card"><svg viewBox="0 0 16 16"><rect x="2" y="4" width="10" height="9" rx="2"/><path d="M5 2.5h7.5A1.5 1.5 0 0 1 14 4v7"/></svg></span></p>
+              <p><span class="s">A good card asks one question with one answer.</span> <span class="s">It is written in your own words, so that remembering it means rebuilding the idea, not recognising a phrase.</span> <span class="s">Tools that schedule reviews, such as <code>FSRS</code>, decide when; you decide what.</span></p>
+              <svg class="rule" viewBox="0 0 28 8"><path d="M1 5 C6 1 10 8 15 4 S23 2 27 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <p><span class="s">None of this asks for more time.</span> <span class="s">It asks for a little less reading and a little more returning.</span></p>
+              <div class="endblock" id="endblock">
+                <span style="font-weight:500">You've reached the end.</span>
+                <div class="row"><button class="rbtn primary" id="donebtn" type="button">Mark as done</button><button class="rbtn" type="button">Not yet</button></div>
+              </div>
+            </article>
+          </div>
+          <div class="scrim" id="scrim"></div>
+          <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+          <div class="toast" id="toast"></div>
+          <div class="hapticfx" id="hapticfx"></div>
+        </div>
+      </div>
+
+      <div class="spec-side">
+        <div class="try card">
+          <h3>Try it</h3>
+          <ol>
+            <li>Tap a plain sentence to select it. The menu appears above it, or below it near the top.</li>
+            <li><b>Highlight</b> sweeps in the fill. <b>Note</b> and <b>Card</b> open their sheets with the passage already in place.</li>
+            <li>Tap an existing highlight for the highlight menu, which includes Remove with Undo.</li>
+            <li>Scroll down to hide the chrome; scroll up to bring it back. Then try <b>Aa</b>.</li>
+            <li>Reach the end: <b>Mark as done</b> leads into "Explain it back".</li>
+          </ol>
+        </div>
+
+        <div class="block">
+          <h3>Fonts</h3>
+          <p class="why">All four ship, and you switch between them in the Aa sheet. Literata is the default. Your last choice applies to every source. Newsreader is drawn 6% larger with 0.05 more leading because of its smaller x-height. Geist gets 0.05 less leading. These adjustments make the four look the same size at the same step, so switching doesn't make the page jump.</p>
+        </div>
+
+        <div class="block">
+          <h3>Type scale</h3>
+          <div class="tablewrap"><table class="num">
+            <thead><tr><th>Step</th><th>Body</th><th>Compact</th><th>Normal</th><th>Relaxed</th></tr></thead>
+            <tbody id="scaletable"></tbody>
+          </table></div>
+          <p class="why">The leading ratio eases from 1.6 to 1.5 as the size grows. The title is 1.55×, H2 1.3× and H3 1.12×. Paragraphs have 0.9 em spacing, ragged right, with automatic hyphenation. The measure is capped at 68 ch, with 24 dp side margins on phones. <b>Why the default stops at 18:</b> at 18 sp on a 412 dp phone, a line holds about 40 characters, which is the shortest comfortable measure.</p>
+        </div>
+
+        <div class="block">
+          <h3>Themes</h3>
+          <div class="swrow">
+            <div class="swc" style="background:#121212;color:#D9D6CF;border-color:#262626"><span class="big">Aa</span><span>Dark · 12.9:1</span><span style="color:#9C978D">secondary 6.4:1</span><span><mark style="background:#4A3F14">highlight 7.2:1</mark></span></div>
+            <div class="swc" style="background:#FBFBF9;color:#1C1C1C;border-color:#e6e4df"><span class="big">Aa</span><span>Light · 16.4:1</span><span style="color:#66625B">secondary 5.9:1</span><span><mark style="background:#FFEB99">highlight 14.3:1</mark></span></div>
+            <div class="swc" style="background:#F4ECD8;color:#3B2F22;border-color:#E2D6BB"><span class="big">Aa</span><span>Sepia · 11.0:1</span><span style="color:#75664F">secondary 4.7:1</span><span><mark style="background:#EDD27C">highlight 8.7:1</mark></span></div>
+          </div>
+          <p class="why"><b>Auto</b>, the default, follows the app: dark gives Dark and light gives Light. Sepia is always a manual choice. <b>Why <code>#121212</code> and not the app's <code>#0a0a0a</code>:</b> light text on true black smears on OLED screens while you scroll. The off-white text <code>#D9D6CF</code> keeps letters from glowing. Leaving the Reader feels like stepping out of a dimmed room.</p>
+        </div>
+
+        <div class="block">
+          <h3>Highlight states</h3>
+          <div class="tablewrap"><table>
+            <thead><tr><th>State</th><th>Drawn as</th></tr></thead>
+            <tbody>
+              <tr><td>Highlight</td><td>Soft yellow fill, radius 3, cloned across line breaks</td></tr>
+              <tr><td>Has a note</td><td>Fill + 1.5 px dotted underline + note glyph</td></tr>
+              <tr><td>Became a card</td><td>Fill + card glyph in the text colour</td></tr>
+              <tr><td>Active</td><td>Stronger fill that eases back over 1.2 s (tap, or Back to the passage)</td></tr>
+              <tr><td>Selection</td><td>A neutral grey, deliberately not yellow, so you never confuse "selected" with "kept"</td></tr>
+            </tbody>
+          </table></div>
+          <p class="why">The glyphs look 14 px but have a 40 dp tap area, and they open the note or card directly. <b>Anchoring:</b> each highlight stores its quote, about 32 characters of context on each side, and the paragraph index. If a re-extraction moves the text, a highlight Atlas can't re-find shows as "Passage moved"; it is never silently dropped. <b>Web-view fallback:</b> highlighting is off there, because that text can't be anchored. A quiet line says "Highlights work once a clean copy is fetched."</p>
+        </div>
+
+        <div class="block">
+          <h3>Selection menu</h3>
+          <div class="tablewrap"><table>
+            <thead><tr><th>Action</th><th>Result</th><th>Haptic</th></tr></thead>
+            <tbody>
+              <tr><td>Highlight</td><td>Fill sweeps in over 220 ms; Undo snackbar for 6 s</td><td><span class="hap">Confirm</span></td></tr>
+              <tr><td>Note</td><td>Highlights, then opens the Note sheet with the quote and the keyboard up</td><td><span class="hap">ContextClick</span> → <span class="hap">Confirm</span></td></tr>
+              <tr><td>Card</td><td>Highlights, then opens Make card: Front empty and focused, Back prefilled, source chip</td><td><span class="hap">ContextClick</span> → <span class="hap">Confirm</span></td></tr>
+              <tr><td>Copy</td><td>Copies the passage with "— Title, Site"</td><td><span class="hap">ContextClick</span></td></tr>
+            </tbody>
+          </table></div>
+          <p class="why">The menu is a pill on <code>overlay</code>, 44 high, 8 dp above the selection and clamped 12 dp from the screen edges. It flips below the selection when there's less than 64 dp of room above. It enters with the snappy spring (scale 0.96→1) and exits with a 100 ms fade. Highlight is the filled chip because it's the most common action. <b>Edge cases:</b> overlapping highlights merge. A selection may cross paragraphs. Images inside a selection are skipped. Above 1,200 characters, Card trims the back to 400 characters and says so.</p>
+        </div>
+
+        <div class="block">
+          <h3>Chrome, progress and status</h3>
+          <p class="why">The top bar hides as you scroll down and comes back when you scroll up 24 dp or tap the middle of the screen. The <b>hovering bottom bar never shows in the Reader.</b> A 2 px progress line runs along the top, with a tick where you resumed. Position is saved every 2 s and on pause. When you reopen a source, it lands where you left off, with a "Resumed · Start from top" chip for 4 s. Opening a source sets it to Reading. <b>Done is never automatic:</b> skimming to the end isn't finishing, and Done is what triggers "Explain it back".</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const MARK = (sw = 7, small = false) => small
+    ? `<path d="M25 77 L50 23 L75 77" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M33 59 C42 56 58 62 67 59" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round"/>`
+    : `<path d="M24 78 L50 22 L76 78" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 60 C40 55 46 64 56 59 S66 56 71 60" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round"/>`;
+  const STAR = 'M12 1.44Q12.96 11.04 20.16 12Q12.96 12.96 12 20.16Q11.04 12.96 3.84 12Q11.04 11.04 12 1.44Z';
+  const tile = (light) => `<rect x="0.5" y="0.5" width="99" height="99" rx="23" fill="${light ? '#fff' : '#000'}" stroke="${light ? '#dcdcdc' : '#2A2A2F'}"/>`;
+  const atlasIcon = (size, light) => `<svg viewBox="0 0 100 100" width="${size}" height="${size}" style="color:${light ? '#171717' : '#EDEDED'}">${tile(light)}<g transform="translate(50 50) scale(.9) translate(-50 -50)">${MARK(7, size <= 24)}</g></svg>`;
+  const nsGold = size => `<svg viewBox="0 0 100 100" width="${size}" height="${size}">${tile(false)}<g transform="translate(19.5 15) scale(2.55)"><path fill="#F2C14E" d="${STAR}"/></g></svg>`;
+  const nsGeist = (size, light) => `<svg viewBox="0 0 100 100" width="${size}" height="${size}">${tile(light)}<circle cx="50" cy="50" r="28" fill="none" stroke="${light ? '#171717' : '#EDEDED'}" stroke-width="4" opacity=".55"/><g transform="translate(30.8 30.8) scale(1.6)"><path fill="${light ? '#171717' : '#EDEDED'}" d="${STAR}"/></g></svg>`;
+  $('#family').innerHTML = [false, true].map(l => `<div class="${l ? 'fl' : 'fd'}">
+    <span class="fam-item">${l ? nsGeist(56, true) : nsGold(56)}northstar</span>
+    <span class="fam-item">${atlasIcon(72, l)}atlas</span>
+    <span class="fam-item">${atlasIcon(40, l)}40</span>
+    <span class="fam-item">${atlasIcon(24, l)}24</span>
+    <span class="fam-item">${atlasIcon(16, l)}16</span></div>`).join('');
+  const roundIcon = inner => inner.replace('rx="23"', 'rx="50"');
+  $('#home').innerHTML = `<span class="app"><i></i>Camera</span><span class="app">${roundIcon(nsGold(52))}Northstar</span><span class="app">${roundIcon(atlasIcon(52, false))}Atlas</span><span class="app"><i></i>Maps</span>`;
+
+  /* map demos */
+  $('#reviewdone').addEventListener('click', () => {
+    const m = $('#m1'); const cur = parseInt(getComputedStyle(m).getPropertyValue('--m')) || 62; const next = cur >= 80 ? 62 : cur + 9;
+    m.style.setProperty('--m', next + '%'); $('#m1l').textContent = next + '% charted';
+  });
+  $('#pulsebtn').addEventListener('click', () => {
+    const p = $('#pulse'); p.style.transition = 'none'; p.style.background = '#8A7420';
+    requestAnimationFrame(() => requestAnimationFrame(() => { p.style.transition = 'background 1200ms cubic-bezier(.2,0,0,1) 300ms'; p.style.background = '#4A3F14'; }));
+  });
+
+  /* scale table */
+  const STEPS = [[15,21,24,26],[16,22,26,28],[17,24,27,30],[18,25,29,32],[19,26,29,32],[20,27,31,34],[22,30,33,36],[24,32,36,40]];
+  $('#scaletable').innerHTML = STEPS.map((s, i) => `<tr${i === 3 ? ' style="font-weight:600"' : ''}><td>${i + 1}${i === 3 ? ' · default' : ''}</td><td>${s[0]}</td><td>${s[1]}</td><td>${s[2]}</td><td>${s[3]}</td></tr>`).join('');
+
+  /* ---------- reader specimen ---------- */
+  const screen = $('#screen'), scroller = $('#scroller'), sheet = $('#sheet'), scrim = $('#scrim');
+  const R = { font: 'literata', step: 3, spacing: 1, theme: 'dark' };
+  const FONTS = { literata: ['Literata', '"Literata", Georgia, serif', 1, 0], source: ['Source Serif', '"Source Serif 4", Georgia, serif', 1, 0], newsreader: ['Newsreader', '"Newsreader", Georgia, serif', 1.06, .05], geist: ['Geist', '"Geist", system-ui, sans-serif', 1, -.05] };
+  function applyType() {
+    const f = FONTS[R.font], s = STEPS[R.step];
+    const size = s[0] * f[2], lh = s[1 + R.spacing] + f[3] * s[0];
+    screen.style.setProperty('--rfont', f[1]); screen.style.setProperty('--rsize', size.toFixed(1) + 'px'); screen.style.setProperty('--rlh', lh.toFixed(1) + 'px');
+  }
+  function haptic(name) {
+    const el = document.createElement('span'); el.className = 'hap'; el.textContent = 'haptic · ' + name;
+    $('#hapticfx').appendChild(el); setTimeout(() => el.remove(), 1700);
+  }
+  let toastT;
+  function toast(html, ms = 2600) {
+    const t = $('#toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms);
+  }
+
+  /* chrome hide/show + progress */
+  let lastY = 0, upAccum = 0, skipNext = false;
+  scroller.addEventListener('scroll', () => {
+    const y = scroller.scrollTop, max = scroller.scrollHeight - scroller.clientHeight;
+    if (skipNext) { skipNext = false; $('#progfill').style.width = (y / max * 100) + '%'; $('#pct').textContent = Math.round(y / max * 100) + '% · ' + Math.round(9 * (1 - y / max)) + ' min left'; $('#ttl').classList.add('on'); lastY = y; return; }
+    const p = Math.max(0, Math.min(1, y / max));
+    $('#progfill').style.width = (p * 100) + '%';
+    $('#pct').textContent = Math.round(p * 100) + '% · ' + Math.max(0, Math.round(9 * (1 - p))) + ' min left';
+    $('#ttl').classList.toggle('on', y > $('#h1').offsetTop + 30);
+    const tb = $('#topbar');
+    if (y > lastY && y > 80) { tb.classList.add('hidden'); upAccum = 0; }
+    else if (y < lastY) { upAccum += lastY - y; if (upAccum > 24 || y < 40) tb.classList.remove('hidden'); }
+    lastY = y; closeMenu();
+    $('#resume').classList.add('gone');
+  }, { passive: true });
+  scroller.addEventListener('click', e => {
+    if (e.target.closest('.s, .g, button, textarea, .selmenu')) return;
+    const r = scroller.getBoundingClientRect(), y = e.clientY - r.top;
+    if (y > r.height / 3 && y < r.height * 2 / 3) { if (menu) return closeMenu(); $('#topbar').classList.toggle('hidden'); }
+    else closeMenu();
+  });
+  setTimeout(() => $('#resume').classList.add('gone'), 4000);
+  $('#fromtop').addEventListener('click', () => { scroller.scrollTo({ top: 0, behavior: 'smooth' }); $('#resume').classList.add('gone'); });
+
+  /* selection menu */
+  const IC = {
+    hl: '<svg viewBox="0 0 24 24"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>',
+    note: '<svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+    card: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>',
+    copy: '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>',
+    rm: '<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>'
+  };
+  let menu = null, target = null;
+  function closeMenu() {
+    if (!menu) return; const m = menu; menu = null; m.classList.add('out'); setTimeout(() => m.remove(), 110);
+    if (target && target.classList.contains('sel')) target.classList.remove('sel'); target = null;
+  }
+  function openMenu(span, isHl) {
+    closeMenu(); target = span;
+    if (!isHl) span.classList.add('sel');
+    const m = document.createElement('div'); m.className = 'selmenu'; m.setAttribute('role', 'menu');
+    const items = isHl ? [['note', 'Note'], ['card', 'Card'], ['copy', 'Copy'], ['rm', 'Remove']] : [['hl', 'Highlight'], ['note', 'Note'], ['card', 'Card'], ['copy', 'Copy']];
+    m.innerHTML = items.map(([k, l], i) => `<button type="button" data-a="${k}" class="${!isHl && i === 0 ? 'primary' : ''}">${IC[k]}${l}</button>`).join('');
+    screen.appendChild(m);
+    const sr = screen.getBoundingClientRect(), rects = span.getClientRects(), first = rects[0], last = rects[rects.length - 1];
+    const top = first.top - sr.top, bottom = last.bottom - sr.top;
+    const cx = (Math.min(...[...rects].map(r => r.left)) + Math.max(...[...rects].map(r => r.right))) / 2 - sr.left;
+    const w = m.offsetWidth, h = m.offsetHeight;
+    let left = Math.max(12, Math.min(sr.width - w - 12, cx - w / 2));
+    let y = top - h - 8; const chromeH = $('#topbar').classList.contains('hidden') ? 32 : 86;
+    if (top - chromeH < 64 + 8) { y = bottom + 8; m.classList.add('below'); }
+    m.style.left = left + 'px'; m.style.top = y + 'px'; m.style.setProperty('--ox', (cx - left) + 'px');
+    menu = m;
+    m.addEventListener('click', e => { const b = e.target.closest('button'); if (b) act(b.dataset.a, span); });
+  }
+  function glyph(kind) {
+    const g = document.createElement('span'); g.className = 'g g' + kind; g.title = kind === 'card' ? 'Open card' : 'Open note';
+    g.innerHTML = kind === 'card' ? '<svg viewBox="0 0 16 16"><rect x="2" y="4" width="10" height="9" rx="2"/><path d="M5 2.5h7.5A1.5 1.5 0 0 1 14 4v7"/></svg>' : '<svg viewBox="0 0 16 16"><path d="M3 3h10v7l-3 3H3z"/><path d="M10 13v-3h3"/></svg>';
+    return g;
+  }
+  function addGlyph(span, kind) {
+    let after = span.nextSibling, last = span;
+    while (after && after.nodeType === 1 && after.classList.contains('g')) { if (after.classList.contains('g' + kind)) return; last = after; after = after.nextSibling; }
+    if (kind === 'note') span.after(glyph('note')); else last.after(glyph('card'));
+  }
+  function highlight(span) {
+    if (span.classList.contains('hl')) return;
+    span.classList.remove('sel'); span.classList.add('hl', 'sweep'); setTimeout(() => span.classList.remove('sweep'), 260);
+  }
+  function act(a, span) {
+    const text = span.textContent; const wasSel = span.classList.contains('sel');
+    if (menu) { const m = menu; menu = null; m.classList.add('out'); setTimeout(() => m.remove(), 110); }
+    target = null;
+    if (a === 'hl') {
+      highlight(span); haptic('Confirm');
+      toast('Highlighted <u id="undo">Undo</u>', 6000);
+      $('#undo').onclick = () => { span.classList.remove('hl'); $('#toast').classList.remove('on'); haptic('ToggleOff'); };
+    } else if (a === 'note') {
+      highlight(span); haptic('ContextClick'); openSheet('note', span, text);
+    } else if (a === 'card') {
+      highlight(span); haptic('ContextClick'); openSheet('card', span, text);
+    } else if (a === 'copy') {
+      if (wasSel) span.classList.remove('sel'); haptic('ContextClick'); toast('Copied'); try { navigator.clipboard.writeText(text + ' — Why forgetting is part of learning, fieldnotes.example').catch(() => {}); } catch {}
+    } else if (a === 'rm') {
+      const gs = []; let n = span.nextSibling; while (n && n.nodeType === 1 && n.classList.contains('g')) { gs.push(n); n = n.nextSibling; }
+      const was = { noted: span.classList.contains('noted') };
+      span.classList.remove('hl', 'noted', 'active'); gs.forEach(g => g.remove()); haptic('ToggleOff');
+      toast('Highlight removed. Its notes and cards keep the passage. <u id="undo">Undo</u>', 6000);
+      $('#undo').onclick = () => { span.classList.add('hl'); if (was.noted) span.classList.add('noted'); let ref = span; gs.forEach(g => { ref.after(g); ref = g; }); $('#toast').classList.remove('on'); };
+    }
+  }
+  $('#article').addEventListener('click', e => {
+    const g = e.target.closest('.g');
+    if (g) { const span = g.previousElementSibling?.classList.contains('s') ? g.previousElementSibling : g.previousElementSibling?.previousElementSibling;
+      openSheet(g.classList.contains('gcard') ? 'card-open' : 'note-open', span, span?.textContent || ''); return; }
+    const s = e.target.closest('.s'); if (!s) return;
+    if (target === s && menu) return closeMenu();
+    openMenu(s, s.classList.contains('hl'));
+  });
+
+  /* sheets */
+  function closeSheet() { sheet.classList.remove('on'); scrim.classList.remove('on'); }
+  scrim.addEventListener('click', closeSheet);
+  function openSheet(kind, span, text) {
+    const src = '<span class="src">Why forgetting is part of learning · ¶' + (1 + [...$$('#article p')].indexOf(span?.closest('p'))) + '</span>';
+    if (kind === 'note' || kind === 'note-open') {
+      sheet.innerHTML = `<span class="grab"></span><h4>${kind === 'note' ? 'New note' : 'Note'}</h4>
+        <div class="quote">${text}${src}</div>
+        <div class="field"><label for="notef">Your note · Markdown</label><textarea id="notef" rows="3" placeholder="What does this make you think?">${kind === 'note-open' ? 'Spacing beats re-reading. Try it on the Rust topic: review the borrow-checker cards just before they slip.' : ''}</textarea></div>
+        <div class="actions"><span class="srcchip">Topic · Cognitive science</span><button class="rbtn primary" id="save" type="button">${kind === 'note' ? 'Save note' : 'Done'}</button></div>`;
+    } else {
+      const open = kind === 'card-open';
+      sheet.innerHTML = `<span class="grab"></span><h4>${open ? 'Card' : 'Make card'}</h4>
+        <div class="field"><label for="front">Front</label><textarea id="front" rows="2" placeholder="What should this make you recall?">${open ? 'What is the goal of a reading habit, if not to keep everything?' : ''}</textarea></div>
+        <div class="field"><label for="back">Back</label><textarea id="back" rows="3">${text.length > 400 ? text.slice(0, 400) + '…' : text}</textarea></div>
+        <div class="actions"><span class="srcchip">from Why forgetting… ${src.replace(/<[^>]+>/g, '').split('·').pop().trim()}</span><button class="rbtn primary" id="save" type="button">${open ? 'Done' : 'Save card'}</button></div>`;
+    }
+    scrim.classList.add('on'); requestAnimationFrame(() => sheet.classList.add('on'));
+    setTimeout(() => { const f = sheet.querySelector('textarea'); if (f && !f.value) f.focus({ preventScroll: true }); }, 300);
+    $('#save').onclick = () => {
+      closeSheet();
+      if (kind === 'note' && span) { span.classList.add('noted'); addGlyph(span, 'note'); haptic('Confirm'); toast('Note saved'); }
+      if (kind === 'card' && span) { setTimeout(() => addGlyph(span, 'card'), 250); haptic('Confirm'); toast('Card saved · due tomorrow'); }
+    };
+  }
+
+  /* Aa sheet */
+  function openAa() {
+    sheet.innerHTML = `<span class="grab"></span>
+      <div class="aarow"><span>Font</span><div class="fonts">${Object.entries(FONTS).map(([k, f]) => `<button type="button" data-font="${k}" aria-pressed="${R.font === k}" style="font-family:${f[1].replace(/"/g, '&quot;')}">${f[0]}</button>`).join('')}</div></div>
+      <div class="aarow"><span>Size</span><div class="stepper"><button type="button" id="aminus" aria-label="Smaller">A−</button><div class="dets">${STEPS.map((_, i) => `<i class="${i === R.step ? 'on' : ''}"></i>`).join('')}</div><button type="button" id="aplus" aria-label="Larger">A+</button><span class="v" id="sizev">${STEPS[R.step][0]}</span></div></div>
+      <div class="aarow"><span>Spacing</span><div class="seg"><span class="pill" style="transform:translateX(${R.spacing * 100}%)"></span>${['Compact', 'Normal', 'Relaxed'].map((l, i) => `<button type="button" data-sp="${i}" aria-pressed="${R.spacing === i}">${l}</button>`).join('')}</div></div>
+      <div class="aarow"><span>Theme</span><div class="themes">${[['auto', 'Auto', 'linear-gradient(135deg,#FBFBF9 50%,#121212 50%)', '#888'], ['light', 'Light', '#FBFBF9', '#1C1C1C'], ['sepia', 'Sepia', '#F4ECD8', '#3B2F22'], ['dark', 'Dark', '#121212', '#D9D6CF']].map(([k, l, bg, fg]) => `<button type="button" data-th="${k}" aria-pressed="${R.themeSel === k || (!R.themeSel && k === 'auto')}"><i style="background:${bg};color:${fg}">Aa</i>${l}</button>`).join('')}</div></div>`;
+    scrim.classList.add('on'); requestAnimationFrame(() => sheet.classList.add('on'));
+    scrim.style.background = 'transparent';
+    sheet.onclick = e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.font) { R.font = b.dataset.font; haptic('ToggleOn'); }
+      else if (b.id === 'aminus' || b.id === 'aplus') {
+        const n = R.step + (b.id === 'aplus' ? 1 : -1);
+        if (n < 0 || n >= STEPS.length) { haptic('Reject'); return; }
+        R.step = n; haptic('SegmentTick');
+      } else if (b.dataset.sp) { R.spacing = +b.dataset.sp; haptic('SegmentTick'); }
+      else if (b.dataset.th) { R.themeSel = b.dataset.th; screen.dataset.rt = b.dataset.th === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches && document.documentElement.dataset.theme !== 'dark' || document.documentElement.dataset.theme === 'light' ? 'light' : 'dark') : b.dataset.th; haptic('ToggleOn'); }
+      const anchor = firstVisible(); applyType(); restore(anchor);
+      openAaRefresh();
+    };
+  }
+  function openAaRefresh() {
+    $$('[data-font]', sheet).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.font === R.font)));
+    $$('.dets i', sheet).forEach((d, i) => d.classList.toggle('on', i === R.step));
+    $('#sizev', sheet).textContent = STEPS[R.step][0];
+    $('.seg .pill', sheet).style.transform = `translateX(${R.spacing * 100}%)`;
+    $$('[data-sp]', sheet).forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.sp === R.spacing)));
+    $$('[data-th]', sheet).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.th === (R.themeSel || 'auto'))));
+  }
+  function firstVisible() { const top = scroller.scrollTop; const ps = $$('#article p, #article h1, #article h2'); const p = ps.find(el => el.offsetTop + el.offsetHeight > top + 90) || ps[0]; return { el: p, off: p.offsetTop - top }; }
+  function restore(a) { scroller.scrollTop = a.el.offsetTop - a.off; }
+  $('#aabtn').addEventListener('click', () => { closeMenu(); openAa(); });
+  scrim.addEventListener('click', () => { scrim.style.background = ''; sheet.onclick = null; });
+
+  /* end of article */
+  $('#donebtn').addEventListener('click', () => {
+    haptic('Confirm');
+    const eb = $('#endblock');
+    eb.style.transition = 'opacity 150ms'; eb.style.opacity = '0';
+    setTimeout(() => {
+      eb.innerHTML = `<span style="font-weight:500">Done. Explain it back in a few sentences?</span>
+        <textarea id="explain" placeholder="In your own words, what was this about?"></textarea>
+        <div class="row"><button class="rbtn primary" id="savex" type="button">Save as note</button><button class="rbtn" id="skipx" type="button">Skip</button></div>`;
+      eb.style.opacity = '1';
+      const fin = msg => { eb.innerHTML = `<span style="font-weight:500">${msg}</span><span style="color:var(--rtext2)">Status · Done</span>`; haptic('Confirm'); };
+      $('#savex').onclick = () => fin('Saved as a note on this source.');
+      $('#skipx').onclick = () => fin('Marked as done.');
+    }, 160);
+  });
+
+  // open "resumed" a little way in (the tick on the progress line), like a real resume
+  applyType();
+  const resumeAt = () => { const max = scroller.scrollHeight - scroller.clientHeight; skipNext = true; scroller.scrollTop = Math.round(max * 0.24); lastY = scroller.scrollTop; };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(resumeAt);
+})();
+</script>

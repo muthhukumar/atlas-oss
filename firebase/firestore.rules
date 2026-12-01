@@ -1,0 +1,52 @@
+rules_version = '2';
+
+// Atlas — Firestore rules (single-user).
+// Single-user app: every document lives under /users/{uid}/ and only that signed-in user can touch it.
+// Data model (see design/docs/04-ia.md, 06-offline-library.md, 07-insights.md):
+//   users/{uid}                         settings (new-card limit, reader defaults, app theme)
+//   users/{uid}/topics/{id}
+//   users/{uid}/sources/{id}            url, normUrl, title, site, status, contentState, contentVersion, topicId, deletedAt…
+//   users/{uid}/sources/{id}/content/{n} clean text, gzipped, ≤ 900 KB per chunk
+//   users/{uid}/highlights/{id}         sourceId, quote, prefix, suffix, kind
+//   users/{uid}/notes/{id}
+//   users/{uid}/cards/{id}              front, back, highlightId, FSRS state
+//   users/{uid}/reviewLog/{id}          append-only grade history
+//   users/{uid}/stats/{yyyy-mm-dd}      daily aggregates for Insights
+//   users/{uid}/siteThemes/{domain}     web view dark/light per site
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      // Plain collections, one level deep.
+      match /{col}/{docId} {
+        allow read, write: if isOwner(uid)
+          && col in ['topics', 'sources', 'highlights', 'notes', 'cards', 'stats', 'siteThemes'];
+      }
+
+      // Review history is append-only (Undo deletes the last entry; edits are never needed).
+      match /reviewLog/{id} {
+        allow read, create, delete: if isOwner(uid);
+      }
+
+      // Clean-copy chunks: bytes only, under Firestore's 1 MiB document limit.
+      match /sources/{sourceId}/content/{chunk} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && request.resource.data.keys().hasOnly(['n', 'version', 'data', 'total'])
+          && request.resource.data.data is bytes
+          && request.resource.data.data.size() <= 950000;
+      }
+    }
+
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
